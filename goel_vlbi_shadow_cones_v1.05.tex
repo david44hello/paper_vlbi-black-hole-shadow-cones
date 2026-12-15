@@ -1,0 +1,1201 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black,pdftitle={Exact Math Separates M87*'s Black-Hole Shadow From Symmetric Impostors, Leaving a Bow-Tie Loophole},pdfauthor={Dave Goel}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}{Open Question}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\wrap}{wrap}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\interior}{int}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bzero}{\mathbf{0}}
+\newcommand{\bone}{\mathbf{1}}
+\newcommand{\bPsi}{\boldsymbol{\Psi}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\newcommand{\beps}{\boldsymbol{\varepsilon}}
+
+\newcommand{\Urad}{\mathcal{U}_{\mathrm{rad}}}
+\newcommand{\Uell}{\mathcal{U}_{\mathrm{ell}}}
+\newcommand{\Usymqc}{\mathcal{U}_{\mathrm{sym\text{-}qc}}}
+\newcommand{\Uqc}{\mathcal{U}_{\mathrm{qc}}}
+\newcommand{\Ustar}{\mathcal{U}_{\mathrm{star}}}
+
+\newcommand{\Krad}{\mathcal{K}_{\mathrm{rad}}}
+\newcommand{\Kell}{\mathcal{K}_{\mathrm{ell}}}
+\newcommand{\KsymBM}{\mathcal{K}_{\mathrm{sym\text{-}BM}}}
+\newcommand{\Kstar}{\mathcal{K}_{\mathrm{star}}}
+\newcommand{\KBMpoly}{\mathcal{K}_{\mathrm{BM}}^{\mathrm{poly}}}
+\newcommand{\KBMell}{\mathcal{K}_{\mathrm{BM}}^{\mathrm{ell}}}
+\newcommand{\Ksymdict}{\mathcal{K}_{\mathrm{sym\text{-}BM}}^{\mathrm{dict}}}
+\newcommand{\Kstardict}{\mathcal{K}_{\mathrm{star}}^{\mathrm{dict}}}
+\newcommand{\KstardictTen}{\mathcal{K}_{\mathrm{star}}^{\mathrm{dict},18\times 10}}
+\newcommand{\KstardictEight}{\mathcal{K}_{\mathrm{star}}^{\mathrm{dict},18\times 8}}
+\newcommand{\Kraddict}{\mathcal{K}_{\mathrm{rad}}^{\mathrm{dict}}}
+\newcommand{\Kelldict}{\mathcal{K}_{\mathrm{ell}}^{\mathrm{dict}}}
+
+\title[Imaging-Free Conic Bounds for Black-Hole Shadows]{Exact Math Separates M87*'s Black-Hole Shadow From Symmetric Impostors, Leaving a Bow-Tie Loophole}
+\author{Dave Goel}
+\subjclass[2020]{Primary 85A40, 42B10, 90C25; Secondary 52A20, 62F03}
+\keywords{Very Long Baseline Interferometry, Event Horizon Telescope, black-hole shadows, convex-conic duality, Hankel--Choquet representation, Brunn--Minkowski inequality, closure invariants}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 14, 2026. This version: December 14, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We determine when sparse Very Long Baseline Interferometry data rule out a centrally peaked, hole-free sky distribution without imaging regularizers, learned priors, or parametric ring models. Each shadowless brightness class forms a convex cone in Fourier visibility space and its gain-invariant closure quotient. Peak-centered azimuthal averaging maps every star-shaped unimodal core, even asymmetric or non-convex ones, into the Airy--Hankel cone with sharp floor $-0.1323$, which is $3.04\times$ above a thin ring ($-0.4028$). Without a support bound, star-shaped closures attain every finite closure vector and asymmetric convex indicators reach $-0.5866$ via bow-ties. Central symmetry instead gives a Brunn--Minkowski sinc-product cone with pointwise floor $-0.2172$. On 52 public Event Horizon Telescope datasets, interval-certified rational witnesses and global closure-phase lower bounds exclude radial and centrosymmetric cores for M87*, whereas sparse 2017/2018 arrays still admit asymmetric bow-ties until ngEHT or a low-MEO space-VLBI orbit ($4.81\times$ above high-MEO) constrains bounded dictionaries.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Horizon-scale Very Long Baseline Interferometry (VLBI) with the Event Horizon Telescope (EHT) has reconstructed ring-like emission in M87*~\cite{EHT2019,EHT2024} and Sgr~A*~\cite{EHT2022}. Because Earth-sized arrays sample the $(u,v)$ plane sparsely and carry unknown time-varying station gains $g_a(t) = |g_a(t)|e^{i\phi_a(t)}$, direct Fourier inversion is ill-posed. Previous analyses therefore used regularized imaging (CLEAN, maximum entropy, $\ell_1$/TV maximum likelihood, Bayesian sampling) or parametric crescent and $m$-ring templates~\cite{EHT2019,Johnson2020,Broderick2020,LockhartGralla2022}. Closure-invariant diffusion models~\cite{Lai2026} recover a ring in M87* from closure invariants alone, but still depend on learned image priors. We ask instead:
+\begin{quote}
+\emph{Without imaging regularizers, smoothness penalties, or ring templates, what exact Fourier and closure obstructions separate hole-free, centrally peaked brightness distributions from black-hole shadows, which classes do 2017/2018 EHT data exclude, and what baseline geometries close the remaining gap?}
+\end{quote}
+
+An imaging regularizer cannot settle this question, since it selects one preferred sky distribution from infinitely many consistent with noisy finite visibilities. Nor does comparing a crescent against an elliptical Gaussian exclude an asymmetric, non-elliptical, or jagged bright core with no central depression.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  scale=1.0
+]
+\definecolor{priorGray}{RGB}{115,120,128}
+\definecolor{priorLight}{RGB}{242,244,247}
+\definecolor{provedGreen}{RGB}{14,112,62}
+\definecolor{provedFill}{RGB}{232,246,238}
+\definecolor{barrierRed}{RGB}{165,36,42}
+\definecolor{barrierFill}{RGB}{253,239,239}
+\definecolor{ringBlue}{RGB}{24,78,142}
+
+\begin{scope}[yshift=4.75cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 3.28)
+    {(a) Prior literature (EHT 2019--2024; Lockhart \& Gralla 2022; Lai et al.\ 2026)};
+
+  \draw[line width=0.65pt, black!80] (0,0) rectangle (14.2,3.02);
+
+  \foreach \val/\lbl in {0/0.0, 0.1/-0.1, 0.2/-0.2, 0.3/-0.3, 0.4/-0.4, 0.5/-0.5, 0.6/-0.6} {
+    \pgfmathsetmacro{\xx}{\val / 0.64 * 13.4 + 0.35}
+    \draw[black!10, line width=0.4pt] (\xx, 0) -- (\xx, 3.02);
+    \draw[black!70, line width=0.5pt] (\xx, 0) -- (\xx, -0.10);
+    \node[anchor=north, font=\scriptsize] at (\xx, -0.11) {$\lbl$};
+  }
+
+  \fill[priorLight, rounded corners=2pt] (0.45, 0.28) rectangle (13.85, 2.76);
+  \draw[priorGray, dashed, line width=0.7pt, rounded corners=2pt] (0.45, 0.28) rectangle (13.85, 2.76);
+
+  \node[anchor=west, font=\scriptsize\bfseries, text=priorGray!90!black] at (0.68, 2.45)
+    {? OPEN across all four shadowless classes (regularized / parametric fits only)};
+
+  \foreach \yy/\name in {1.92/{Radial / elliptical ($\mathcal{K}_{\mathrm{rad}}, \mathcal{K}_{\mathrm{ell}}$)},
+                         1.45/{Centrosymmetric ($\mathcal{K}_{\mathrm{sym\text{-}BM}}$)},
+                         0.98/{Star-shaped az.\ avg.\ ($\mathcal{U}_{\mathrm{star}}$)},
+                         0.51/{Asymmetric star / bow-tie ($\mathcal{K}_{\mathrm{star}}$)}} {
+    \draw[priorGray, dotted, line width=0.75pt] (5.85, \yy) -- (8.45, \yy);
+    \node[anchor=west, font=\scriptsize, text=black!80] at (0.68, \yy) {\name};
+    \node[anchor=east, font=\scriptsize\bfseries, text=priorGray] at (13.60, \yy) {? conic floor \& EHT bound open};
+  }
+\end{scope}
+
+\begin{scope}[yshift=0cm]
+  \node[anchor=west, font=\footnotesize\bfseries] at (0, 3.55)
+    {(b) This paper (\S\ref{sec:theorems}, \S\S\ref{sec:eht-audit}--\ref{sec:array-design}): exact 4-tier floors \& bow-tie loophole};
+
+  \draw[line width=0.65pt, black!80] (0,0) rectangle (14.2,3.30);
+
+  \foreach \val/\lbl in {0/0.0, 0.1/-0.1, 0.2/-0.2, 0.3/-0.3, 0.4/-0.4, 0.5/-0.5, 0.6/-0.6} {
+    \pgfmathsetmacro{\xx}{\val / 0.64 * 13.4 + 0.35}
+    \draw[black!10, line width=0.4pt] (\xx, 0) -- (\xx, 3.30);
+    \draw[black!70, line width=0.5pt] (\xx, 0) -- (\xx, -0.10);
+    \node[anchor=north, font=\scriptsize] at (\xx, -0.11) {$\lbl$};
+  }
+  \node[anchor=north, font=\scriptsize] at (7.1, -0.46)
+    {Normalized real visibility floor $\inf \operatorname{Re} V(\mathbf{u})/V(\mathbf{0})$ (more negative = deeper second lobe)};
+
+  \pgfmathsetmacro{\xring}{0.402759 / 0.64 * 13.4 + 0.35}
+  \draw[ringBlue, densely dashed, line width=0.95pt] (\xring, 0) -- (\xring, 3.30);
+  \node[anchor=south, font=\scriptsize\bfseries, text=ringBlue, fill=white, inner sep=1.2pt]
+    at (\xring, 2.90) {Thin ring $J_{0,\min} = -0.4028$};
+
+  \pgfmathsetmacro{\xh}{0.132279 / 0.64 * 13.4 + 0.35}
+  \fill[provedFill] (0.35, 2.28) rectangle (\xh, 2.66);
+  \draw[provedGreen, line width=1.25pt] (0.35, 2.47) -- (\xh, 2.47);
+  \fill[provedGreen] (\xh, 2.47) circle (2.6pt);
+  \node[anchor=west, font=\scriptsize, text=provedGreen!85!black, fill=white, inner sep=1pt] at (\xh+0.16, 2.47)
+    {\textbf{$-0.1323$} ($h_{\min}$): $\mathcal{K}_{\mathrm{rad}},\mathcal{K}_{\mathrm{ell}}$; 6/6 $\mathbb{Q}$-Farkas ($8.9$--$17.0\sigma$, cond.)};
+
+  \pgfmathsetmacro{\xsinc}{0.217234 / 0.64 * 13.4 + 0.35}
+  \fill[provedFill] (0.35, 1.62) rectangle (\xsinc, 2.00);
+  \draw[provedGreen, line width=1.25pt] (0.35, 1.81) -- (\xsinc, 1.81);
+  \node[diamond, fill=provedGreen, inner sep=1.9pt] at (\xsinc, 1.81) {};
+  \node[anchor=west, font=\scriptsize, text=provedGreen!85!black, fill=white, inner sep=1pt] at (\xsinc+0.18, 1.81)
+    {\textbf{$-0.2172$} (Thm.~\ref{thm:2A}(2)): $\mathcal{K}_{\mathrm{sym\text{-}BM}}$; CP asym.\ LB $\ge 3{,}399$ ($3^\circ,5\%$)};
+
+  \draw[provedGreen, line width=0.9pt, densely dotted] (\xh, 1.00) -- (\xh, 2.28);
+  \fill[provedFill] (0.35, 0.96) rectangle (\xh, 1.34);
+  \draw[provedGreen, line width=1.15pt] (0.35, 1.15) -- (\xh, 1.15);
+  \node[rectangle, fill=provedGreen, minimum size=4.6pt, inner sep=0pt] at (\xh, 1.15) {};
+  \node[anchor=west, font=\scriptsize, text=black!85, fill=white, inner sep=1pt] at (\xh+0.18, 1.15)
+    {Az.\ avg.\ $\overline{V}_{\mathbf{x}_0}(u)$ of any $\mathcal{U}_{\mathrm{star}}$ obeys \textbf{$-0.1323$} (Thm.~\ref{thm:1A}; $3.04\times$ above $J_0$)};
+
+  \pgfmathsetmacro{\xbow}{0.586568 / 0.64 * 13.4 + 0.35}
+  \fill[barrierFill] (0.35, 0.22) rectangle (\xbow, 0.66);
+  \draw[barrierRed, line width=1.25pt] (0.35, 0.44) -- (\xbow, 0.44);
+  \node[regular polygon, regular polygon sides=3, fill=barrierRed, inner sep=1.8pt] at (\xbow, 0.44) {};
+  \node[anchor=east, font=\scriptsize, text=barrierRed!90!black, fill=barrierFill, inner sep=1.2pt] at (\xbow-0.30, 0.44)
+    {\textbf{Bow-tie (Thm.~\ref{thm:2A}(1), Cor.~\ref{cor:1B3}):} $-0.5866$; 2017/18 open; Low-MEO/ngEHT (bounded)};
+\end{scope}
+\end{tikzpicture}
+
+\caption{Visibility floors for shadowless cores and regularizer-free EHT tests. \textbf{(a)}~Earlier studies (EHT~\cite{EHT2019,EHT2024}, Lockhart and Gralla~\cite{LockhartGralla2022}, Lai et~al.~\cite{Lai2026}) relied on regularized imaging, diffusion priors, or parametric ring fits; exact conic floors, global centrosymmetric closure bounds, and bow-tie limits were not established. \textbf{(b)}~Results from \S\ref{sec:theorems} and \S\S\ref{sec:eht-audit}--\ref{sec:array-design}: three shadowless visibility floors ($h_{\min}=-0.1323$, $\sinc_{\min}=-0.2172$, $V_{\mathrm{bow},\min}=-0.5866$) compared against the thin-ring floor ($J_{0,\min}=-0.4028$), exclusion of radial and centrosymmetric cores for M87* on 2017/2018 EHT tracks (conditional $\mathbb{Q}$-Farkas witnesses and global closure-phase bounds $\chi^2\ge 3{,}399$ at diagonal $3^\circ,5\%$), and closure of the bow-tie loophole on bounded dictionaries by Low-MEO BHEX ($4.81\times$) and ngEHT.}
+\label{fig:landscape}
+\end{figure}
+
+Here we formulate black-hole shadow tests as convex-conic feasibility and duality problems in visibility space and its gain-invariant closure quotient. Using Khintchine's unimodality theorem~\cite{Khintchine1938}, $\alpha$-unimodality~\cite{OlshenSavage1970,VanParys2016}, the Brunn--Minkowski theory of convex bodies, and the Abelian gauge structure of closure invariants~\cite{Thyagarajan2022}, we obtain five main results (Figure~\ref{fig:landscape} and Table~\ref{tab:summary}):
+
+\begin{table}[t!]
+\centering
+\caption{Summary of prior VLBI shadow analyses alongside the regularizer-free conic bounds and empirical results of this paper.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Shadowless class / regime & Prior literature & Floor / metric & This paper (\S\S\ref{sec:theorems}--\ref{sec:array-design}) \\
+\midrule
+Radial unimodal ($\Krad$) & Parametric/RML fits & $-0.1323$ & 6/6 M87* $\mathbb{Q}$-Farkas ($8.85$--$16.97\sigma$, cond.) \\
+Elliptical ($\Kell(\Sigma)$) & Ellip.\ Gaussian tests & $-0.1323$ & Strict sub-cone of $\KsymBM$; $5.0$--$12.5\%$ ctrl tail \\
+Centrosymmetric ($\KsymBM$) & No global CP bound & $-0.2172$ pt. & Global CP asym.\ LB $3{,}399$--$10{,}388$ (diag.\ $3^\circ,5\%$) \\
+Star-shaped az.\ avg.\ ($\Ustar$) & Uncharacterized & $-0.1323$ az. & Hankel--Choquet collapse ($3.04\times$ shallower than $J_0$) \\
+Asym.\ star / bow-tie ($\Kstar$) & Uncharacterized & $-0.5866$ pt. & Unrestricted closures trivial (Cor.~\ref{cor:1B3}); 2017/18 open \\
+Future arrays (ngEHT/BHEX) & High-MEO $n=1$ ring & Gap $\Delta\alpha_{\max}$ & Low-MEO $4.81\times$ High-MEO; ngEHT $14{,}717$ (bounded) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Star-Shaped Hankel--Choquet Collapse, Pie-Slice Wedge Cone, and Closure Triviality (Theorems~\ref{thm:1A}--\ref{thm:1B}, Proposition~\ref{prop:1B2}, Corollary~\ref{cor:1B3}):} Azimuthal averaging about the peak maps any star-shaped unimodal distribution $I \in \Ustar(\bx_0)$ (even asymmetric or non-convex) into the one-dimensional Airy--Hankel cone. Its average visibility is real and bounded below by $h_{\min} = -0.1322794874\dots$, more than three times shallower than a thin ring ($J_{0,\min} = -0.4027593957\dots$). On flux-augmented baselines $\widehat{\mathcal{U}} = \{\bzero\}\cup\mathcal{U}$, $\Ustar(\bx_0)$ generates a pointed closed convex cone $\Kstar(\widehat{\mathcal{U}};\bx_0)$ with pie-slice wedge kernel $\Psi(\bu;R,\theta) = 2[(1+i\xi)e^{-i\xi}-1]/\xi^2$ (with $\xi := 2\pi R(\bu\cdot\hat{\be}_\theta)$). When both zero-spacing flux and spatial scale are unconstrained, $\Kstar(\mathcal{U};\bx_0) = \mathbb{C}^M$; even at fixed unit flux ($V(\bzero)=1$), the projected set contains an open ball around $\bzero\in\mathbb{C}^M$ and matches every finite closure vector up to positive scaling (Corollary~\ref{cor:1B3}). A nontrivial closure-only test against $\Kstar$ therefore requires a bounded support dictionary $R \le R_{\max}$.
+\item \textbf{Convex-Hull Collapse of Asymmetric Convex Bodies and the Exact Centrosymmetric Brunn--Minkowski Cone (Theorems~\ref{thm:2A} and~\ref{thm:2B}, Remark~\ref{rem:2B-scope}):} The closed convex cone generated by asymmetric peak-anchored compact convex indicators ($\bx_0\in K$) coincides identically with $\Kstar$, admitting thin apex-anchored triangles and non-convex bow-ties whose visibility plunges to $-0.5865682833\dots$ along a single axis ($1.4564\times$ deeper than a thin ring). Enforcing central symmetry ($K-\bx_0 = -(K-\bx_0)$) isolates the strictly smaller centrosymmetric Brunn--Minkowski cone $\KsymBM$, which obeys a one-dimensional concave Radon sinc-product representation enforcing $-0.2172336282\dots$ pointwise and $-0.1322794874\dots$ azimuthally. We also establish exact same-circle and annulus azimuthal-quadrature bounds (Theorem~\ref{thm:2B}(1)) and a perpendicular-ray positivity lemma for collinear two-spot Gaussian jets alongside an explicit counterexample showing why asymmetric depressions need not yield real visibility nulls along every azimuth (Theorem~\ref{thm:2B}(2) and Remark~\ref{rem:2B-scope}).
+\item \textbf{Shift-Invariant Closure Reduction, Core Flux-Fraction Bound, and Oracle Minimax Complexity (Theorems~\ref{thm:3A}--\ref{thm:4}):} Separating translation-invariant amplitudes from $\mathbb{C}^*$-gain-invariant closures on $(\mathbb{C}^*)^M$ (Theorem~\ref{thm:3A}), we derive an exact signed azimuthal-average core flux-fraction upper bound $\beta \le (|J_{0,\min}|-\eta)/(|J_{0,\min}|-|h_{\min}|)$ for a normalized negative visibility depth $-\eta < h_{\min}$ (Theorem~\ref{thm:3B}) and prove that a fixed optimal Farkas dual witness achieves exact finite-SNR minimax optimality under additive complex Gaussian visibility noise (Theorem~\ref{thm:4}), while explicitly delineating its oracle scope relative to real network-calibrated data.
+\item \textbf{Interval-Certified Rational Farkas Witnesses, Exact Global Centrosymmetric Lower Bounds, and 52-Dataset EHT Audit (\S\S\ref{sec:methods}--\ref{sec:eht-audit}, Appendix~\ref{app:interval-polygons}):} Using proved outward-rounded $80$-digit interval arithmetic over all $R\in[0,\infty)$ and exact rational arithmetic over $\mathbb{Q}$, we certify broadband boundary-excluded ($\pm 0.35\,\mathrm{G}\lambda$) witnesses rejecting $\Krad$ on 6/6 primary flagship M87* tracks conditional on the scan-center surrogate, closure-phase sign resolution, and $V(\bzero)\le 1.50\,\mathrm{Jy}$ (reproduced on 4/4 detection-conditioned frozen-bracket low-to-high band splits). Across all eight flagship M87* tracks, we compute exact deterministic global closure-phase lower bounds over the entire infinite-dimensional centrosymmetric class $I(\bx)=I(-\bx)$ under both diagonal and exhaustive per-scan correlated covariance, audit bounded-dictionary fits against a strictly nonnegative physical elliptical $m=4$ crescent-plus-jet comparator, demarcate what 2017/2018 EHT closures separate (radial and centrosymmetric shadowless cores) from what sparse coverage cannot exclude (asymmetric bow-tie/star dictionaries), evaluate $19\times 19$ interior/exterior pixel-center cavity profiles, and audit all 52 public EHT datasets (45 meeting $M\ge 35$) via Stage-1 conic and Stage-2 parametric comparisons.
+\item \textbf{Simulated ngEHT and BHEX Bounded-Dictionary Array-Design Audit (\S\ref{sec:array-design}):} Across seven self-consistent 230\,GHz ground and space-VLBI architectures on a compact $0.65\,\mathrm{Jy}$ M87* crescent truth, closing the second-lobe azimuthal gap ($u\in[4.0,6.5]\,\mathrm{G}\lambda$) with a Low-MEO BHEX orbit ($12{,}500\,\mathrm{km}, 75^\circ$) yields a $4.81\times$ higher bounded-dictionary $\Kstardict$ fitted closure score than a High-MEO orbit ($26{,}562\,\mathrm{km}, 90^\circ$) and $17.8\times$ over EHT 2018, complementing High-MEO's primary optimization for $n=1$ photon-ring baselines ($u\gtrsim 15\text{--}30\,\mathrm{G}\lambda$).
+\end{enumerate}
+
+\section{Physical Model and Shadowless Brightness Hierarchy}\label{sec:model}
+
+Let $I \in L^1(\mathbb{R}^2;\mathbb{R}_{\ge 0})$ denote a nonnegative two-dimensional sky brightness distribution with positive total flux $F_0 := \iint_{\mathbb{R}^2} I(\bx)\,d^2\bx > 0$, where $\bx = (x,y)\in\mathbb{R}^2$ denotes angular sky coordinates. By the van Cittert--Zernike theorem, an interferometric baseline $\bu = (u,v)\in\mathbb{R}^2$ (in wavelengths $\lambda$, typically $\mathrm{G}\lambda$) samples the two-dimensional Fourier transform:
+\begin{equation}\label{eq:vcz}
+V(\bu) := \iint_{\mathbb{R}^2} I(\bx)\,e^{-2\pi i \bu\cdot\bx}\,d^2\bx,
+\qquad V(\bzero) = F_0 > 0,
+\qquad V(-\bu) = \overline{V(\bu)}.
+\end{equation}
+
+An $N$-station VLBI array observing at scan time $t$ samples a finite set of nonzero baselines $\mathcal{U} = \{\bu_1,\dots,\bu_M\} \subset \mathbb{R}^2\setminus\{\bzero\}$, measuring visibilities corrupted by unknown complex station gains $g_a(t) = |g_a(t)|e^{i\phi_a(t)} \in \mathbb{C}^*$ and additive thermal noise $\varepsilon_{ab}(t)$:
+\begin{equation}\label{eq:vis-obs}
+V_{ab}^{\mathrm{obs}}(t) = g_a(t)\,\overline{g_b(t)}\,V(\bu_{ab}(t)) + \varepsilon_{ab}(t).
+\end{equation}
+Write $\widehat{\mathcal{U}} := \{\bzero\}\cup\mathcal{U}$ for the flux-augmented baseline set. Under noiseless multiplicative gains ($\varepsilon_{ab}=0$) and nonzero sampled visibilities ($V_{ab}\ne 0$), station triples $(a,b,c)$ and quadruples $(a,b,c,d)$ form exact $\mathbb{C}^*$-station-gain-invariant closure phases and log closure amplitudes~\cite{Thyagarajan2022}:
+\begin{equation}\label{eq:closures}
+\psi_{abc}(t) := \arg\big(V_{ab} V_{bc} V_{ca}\big) \pmod{2\pi},
+\qquad
+\ln A_{abcd}(t) := \ln\frac{|V_{ab}||V_{cd}|}{|V_{ac}||V_{bd}|}.
+\end{equation}
+Under additive baseline noise $\varepsilon_{ab}(t)$, gain cancellation holds asymptotically at high signal-to-noise ratio ($\sigma_{ab}/|V_{ab}|\ll 1$), and algebraically independent closures sharing a baseline acquire non-diagonal error covariance $\bSigma_{\mathrm{cl}} = \bB\bD\bB^\top$ (where $\bB$ is the closure-to-baseline incidence matrix and $\bD$ is the diagonal matrix of baseline phase or log-amplitude thermal variances), audited explicitly in \S\ref{subsec:global-lb}.
+
+We formalize five nested classes of shadowless (centrally peaked, hole-free) brightness distributions $I\in L^1(\mathbb{R}^2;\mathbb{R}_{\ge 0})$ anchored at a peak $\bx_0\in\mathbb{R}^2$, taken throughout in $L^1(\mathbb{R}^2)$ modulo almost-everywhere equivalence (so every non-increasing ray profile has both a unique right-continuous representative used for the Stieltjes integral in Theorem~\ref{thm:1A} and an upper-semicontinuous representative with closed superlevel sets):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Radially unimodal ($\Urad(\bx_0)$):} $I(\bx) = f(\|\bx-\bx_0\|)$ with $f:[0,\infty)\to\mathbb{R}_{\ge 0}$ right-continuous and non-increasing.
+\item \textbf{Elliptically unimodal ($\Uell(\bx_0,\Sigma)$):} $I(\bx) = f\big(\sqrt{(\bx-\bx_0)^\top \Sigma^{-1}(\bx-\bx_0)}\big)$ for fixed $\Sigma\succ 0$ and right-continuous non-increasing $f$. (Thus $\Urad(\bx_0)\subset\bigcup_{\Sigma\succ 0}\Uell(\bx_0,\Sigma)$, whereas for fixed $\Sigma\not\propto I_2$, $\Urad(\bx_0)\not\subset\Uell(\bx_0,\Sigma)$.)
+\item \textbf{Centrosymmetric quasiconcave ($\Usymqc(\bx_0)$):} Every nonempty superlevel set $K_t := \{\bx : I(\bx)\ge t\}$ ($t>0$) of the upper-semicontinuous representative is compact, convex, and centrosymmetric about $\bx_0$ ($K_t-\bx_0 = -(K_t-\bx_0)$). Every noiseless centrosymmetric image $I(\bx_0+\by)=I(\bx_0-\by)$ has purely real peak-centered visibilities and hence noiseless closure phases in $\{0,\pi\}$.
+\item \textbf{General peak-anchored quasiconcave ($\Uqc(\bx_0)$):} Every nonempty superlevel set $K_t$ of the upper-semicontinuous representative is compact, convex, and contains $\bx_0$. Note that $\Uqc(\bx_0)$ is not closed under addition: the sum of two crossed thin rectangles through $\bx_0$ has non-convex plus-shaped superlevel sets.
+\item \textbf{Star-shaped unimodal ($\Ustar(\bx_0)$):} Every superlevel set $K_t$ is star-shaped about $\bx_0$, equivalently $r\mapsto I(\bx_0 + r\hat{\be}_\theta)$ is right-continuous and non-increasing on $[0,\infty)$ for a.e.\ $\theta\in S^1$, where $\hat{\be}_\theta := (\cos\theta,\sin\theta)$ (two-dimensional $\alpha$-unimodality with $\alpha=2$; \cite{OlshenSavage1970}).
+\end{enumerate}
+
+At the image level, these five classes form the strict chain
+\begin{equation}\label{eq:image-chain}
+\Urad(\bx_0) \subsetneq \bigcup_{\Sigma\succ 0} \Uell(\bx_0,\Sigma) \subsetneq \Usymqc(\bx_0) \subsetneq \Uqc(\bx_0) \subsetneq \Ustar(\bx_0).
+\end{equation}
+
+\section{Main Mathematical Theorems}\label{sec:theorems}
+
+\subsection{Star-shaped Hankel--Choquet collapse, pie-slice wedge cone, and closure triviality}\label{subsec:hankel-choquet}
+
+\begin{lemma}[Global Bessel extrema via Sonine energy functionals]\label{lem:sonine}
+Define $h(x) := 2 J_1(x)/x$ ($h(0):=1$) and let $j_{\nu,k}$ be the $k$-th positive zero of $J_\nu$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $h(x)$ attains its unique global minimum on $[0,\infty)$ at $x = j_{2,1} \approx 5.135622301840683$, with $h_{\min} := h(j_{2,1}) = -0.132279487396100\dots$
+\item $J_0(x)$ attains its unique global minimum on $[0,\infty)$ at $x = j_{1,1} \approx 3.831705970207512$, with $J_{0,\min} := J_0(j_{1,1}) = -0.402759395702553\dots$, yielding $J_{0,\min}/h_{\min} = 3.044760783631729\dots$
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $h'(x) = -2 J_2(x)/x$, critical points lie at $j_{2,k}$. On $[0,j_{1,2}]$, $j_{2,1}\in(j_{1,1},j_{1,2})$ is the unique minimizer. For $x>1$, the Sonine--Bessel energy $E_1(x) := J_1(x)^2 + \frac{x^2}{x^2-1}(J_1'(x))^2$ satisfies $E_1'(x) = -\frac{2x^3}{(x^2-1)^2}(J_1'(x))^2 \le 0$ by Bessel's equation. Hence for all $x \ge j_{1,2} \approx 7.01558667$, $|J_1(x)| \le \sqrt{E_1(j_{1,2})} = \frac{j_{1,2}}{\sqrt{j_{1,2}^2-1}}|J_0(j_{1,2})| \approx 0.303212 < 0.30323$, so $|h(x)| < 0.08645 < |h_{\min}|$. Similarly, $E_0(x) := J_0(x)^2 + J_1(x)^2$ obeys $E_0'(x) = -\frac{2}{x}J_1(x)^2 \le 0$, so $|J_0(j_{1,k})|$ strictly decreases in $k$.
+\end{proof}
+
+\begin{theorem}[Star-shaped unimodality Hankel--Choquet collapse]\label{thm:1A}
+Let $I \in \Ustar(\bx_0)\cap L^1(\mathbb{R}^2)$ have total flux $F_0 = V(\bzero) > 0$. Define its peak-centered azimuthally averaged visibility at radius $u > 0$:
+\begin{equation}\label{eq:az-avg}
+\overline{V}_{\bx_0}(u) := \frac{1}{2\pi}\int_0^{2\pi} e^{2\pi i u \hat{\bu}(\alpha)\cdot\bx_0}\,V\big(u\hat{\bu}(\alpha)\big)\,d\alpha,
+\qquad \hat{\bu}(\alpha) = (\cos\alpha,\sin\alpha).
+\end{equation}
+Then there exists a finite nonnegative Borel measure $\bar\mu$ on $(0,\infty)$ with total mass $\bar\mu((0,\infty)) = F_0$ such that
+\begin{equation}\label{eq:hankel-choquet}
+\overline{V}_{\bx_0}(u) = \int_{(0,\infty)} \frac{2 J_1(2\pi u R)}{2\pi u R}\,d\bar\mu(R) \qquad \forall\, u > 0.
+\end{equation}
+Consequently, for every $I \in \Ustar(\bx_0)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Exact reality)} $\overline{V}_{\bx_0}(u)$ is real ($\ImPart \overline{V}_{\bx_0}(u) \equiv 0$) for all $u>0$, even when $I$ is arbitrarily asymmetric.
+\item \emph{(Sharp universal floor)} $\inf_{u>0} \overline{V}_{\bx_0}(u)/F_0 \ge h_{\min} = -0.132279487396100\dots$, attained directly at $u_0 = j_{2,1}/(2\pi R_0)$ by every uniform-radius star-shaped profile $I(\bx_0 + r\hat{\be}_\theta) = w(\theta)\bone_{[0,R_0)}(r)$ ($w(\theta)\ge 0$, $\int w > 0$), including the uniform disk.
+\item \emph{(Extended-jet stability)} Adding any large-scale component $I_{\mathrm{jet}}\ge 0$ (not necessarily unimodal) of flux $F_{\mathrm{jet}}$ whose visibility vanishes on $u \ge u_{\min}$ preserves~\eqref{eq:hankel-choquet} on $u \ge u_{\min}$ with $\bar\mu((0,\infty)) = F_{\mathrm{compact}} := F_0 - F_{\mathrm{jet}} \le V(\bzero)$. Although $F_{\mathrm{compact}}$ is not directly observed when an extended jet is present, $h_{\min} < 0$ implies $\overline{V}_{\bx_0}(u)/V(\bzero) \ge (F_{\mathrm{compact}}/V(\bzero)) h_{\min} \ge h_{\min}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $\bx = \bx_0 + r\hat{\be}_\theta$. Right-continuity and monotonicity of $r\mapsto I(\bx_0 + r\hat{\be}_\theta)$ yield unique $\sigma$-finite nonnegative Borel measures $\nu_\theta$ on $(0,\infty)$ with $\nu_\theta((R,\infty)) = I(\bx_0 + R\hat{\be}_\theta)$ and $I(\bx_0 + r\hat{\be}_\theta) = \int_{(0,\infty)} \bone_{[0,R)}(r)\,d\nu_\theta(R)$ for all $r>0$ and a.e.\ $\theta$. By Tonelli's and Fubini's theorems, using $\frac{1}{2\pi}\int_0^{2\pi} e^{-2\pi i u r \cos(\alpha-\theta)}\,d\alpha = J_0(2\pi u r)$ and $\int_0^R r J_0(2\pi u r)\,dr = \frac{R^2}{2} h(2\pi u R)$, we obtain $\overline{V}_{\bx_0}(u) = \int_{(0,\infty)} h(2\pi u R)\,d\bar\mu(R)$ with finite measure $d\bar\mu(R) := \frac{R^2}{2}\int_0^{2\pi} d\nu_\theta(R)\,d\theta$ and $\bar\mu((0,\infty)) = F_0$. Lemma~\ref{lem:sonine} yields~(1)--(3).
+\end{proof}
+
+\begin{theorem}[Flux-normalized pie-slice wedge cone $\Kstar$ and Moreau--Farkas duality]\label{thm:1B}
+Let $\widehat{\mathcal{U}} = \{\bu_0 = \bzero, \bu_1,\dots,\bu_M\} \subset \mathbb{R}^2$. Specializing the radial-ray Choquet representation of~\cite[Theorem~3.1]{VanParys2016} to the two-dimensional Fourier transform yields the normalized pie-slice wedge visibility kernel for $R>0$ and $\theta\in S^1$:
+\begin{equation}\label{eq:wedge-kernel}
+\Psi(\bu;R,\theta) := \frac{2}{R^2}\int_0^R r\,e^{-2\pi i r(\bu\cdot\hat{\be}_\theta)}\,dr =
+\begin{cases}
+\displaystyle 2\,\frac{(1+i\xi)e^{-i\xi}-1}{\xi^2}, & \xi := 2\pi R(\bu\cdot\hat{\be}_\theta) \ne 0, \\[6pt]
+1, & \xi = 0.
+\end{cases}
+\end{equation}
+Set $\widehat{\bPsi}(R,\theta) := (\Psi(\bu_k;R,\theta))_{k=0}^M \in \mathbb{C}^{M+1}$ (with $\Psi(\bzero;R,\theta)\equiv 1$), write $\odot$ for entrywise multiplication, and put $e^{-2\pi i\bu\cdot\bx_0} := (e^{-2\pi i\bu_k\cdot\bx_0})_{k=0}^M$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Pointed cone representation)} The flux-augmented visibility vectors realized by $\Ustar(\bx_0)$ have closure equal to the strictly pointed closed convex cone
+\begin{equation}\label{eq:Kstar-def}
+\Kstar(\widehat{\mathcal{U}};\bx_0) := \overline{\cone}\!\left\{e^{-2\pi i \bu\cdot\bx_0}\odot \widehat{\bPsi}(R,\theta) : R\in[0,\infty),\; \theta\in S^1\right\} \subset \mathbb{C}^{M+1}.
+\end{equation}
+At $R=0$, we obtain $\bone_{M+1}$. As $R\to\infty$, a single ray $\widehat{\bPsi}(R,\theta)$ tends to $1$ where $\bu_k\cdot\hat{\be}_\theta = 0$ and to $0$ elsewhere; an azimuthally averaged extended jet tends to $\be_0 = (1,0,\dots,0)^\top$. Since $\Psi(\bzero;R,\theta)\equiv 1$, we have $\Kstar(\widehat{\mathcal{U}};\bx_0)\cap(-\Kstar(\widehat{\mathcal{U}};\bx_0)) = \{\bzero\}$.
+\item \emph{(Radial and elliptical sub-cones)} Restricting to $\Urad(\bx_0)$ gives $\Krad(\widehat{\mathcal{U}};\bx_0) = \overline{\cone}\{e^{-2\pi i \bu\cdot\bx_0}\odot(h(2\pi R\|\bu_k\|))_{k=0}^M : R\ge 0\}$. On $\Uell(\bx_0,\Sigma)$ (fixed $\Sigma\succ 0$), $\|\bu_k\|$ is replaced by $\|\Sigma^{1/2}\bu_k\|$.
+\item \emph{(Generator-based Farkas--Moreau duality)} Given any closed convex cone $\mathcal{K} = \overline{\cone}(\mathcal{G})\subset\mathbb{C}^{M+1}$, let $\mathcal{K}^* := \{\by\in\mathbb{C}^{M+1} : \RePart\langle\by,\bg\rangle \ge 0\;\forall\,\bg\in\mathcal{G}\}$. Then $\bV_{\mathrm{obs}}\notin\mathcal{K}$ iff some $\by\in\mathcal{K}^*$ satisfies $\RePart\langle\by,\bV_{\mathrm{obs}}\rangle < 0$. Moreover, for every $\bSigma_V\succ 0$,
+\begin{equation}\label{eq:moreau}
+d_{\bSigma_V}^2(\bV_{\mathrm{obs}},\mathcal{K}) := \inf_{\bV\in\mathcal{K}} \|\bV_{\mathrm{obs}}-\bV\|_{\bSigma_V^{-1}}^2
+= \sup_{\by\in\mathcal{K}^*,\; \|\by\|_{\bSigma_V}\le 1} \Big[\max\big(0,-\RePart\langle\by,\bV_{\mathrm{obs}}\rangle\big)\Big]^2.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Integrating by parts on $[0,R]$ yields
+\[
+\Psi(\bu;R,\theta) = 2\,\frac{(1+i\xi)e^{-i\xi}-1}{\xi^2} = 1 - \frac{2i}{3}\xi - \frac{1}{4}\xi^2 + O(\xi^3).
+\]
+Insert the Lebesgue--Stieltjes integral of Theorem~\ref{thm:1A} into $V(\bu_k)$. Every visibility vector then lies in $\Kstar$. Conversely, narrow sectors of opening $\delta\to 0^+$ approximate any finite positive sum of generators. Because $\Psi(\bzero;R,\theta)\equiv 1$ and $|\Psi(\bu_k;R,\theta)|\le 1$, no nonzero recession ray can have zero flux coordinate, so the closed cone is strictly pointed. Part~(3) follows from the Moreau decomposition in $(\mathbb{C}^{M+1},\RePart\langle\cdot,\cdot\rangle_{\bSigma_V^{-1}})$.
+\end{proof}
+
+\begin{proposition}[Flux-free unbounded-support triviality]\label{prop:1B2}
+If the zero-spacing flux coordinate $\bu_0 = \bzero$ is omitted ($\mathcal{U} = \{\bu_1,\dots,\bu_M\}\subset\mathbb{R}^2\setminus\{\bzero\}$ with $\bu_j\ne\pm\bu_k$ for $j\ne k$) and radial support $R\in(0,\infty)$ is unbounded, then $\Kstar(\mathcal{U};\bx_0) = \mathbb{C}^M$ ($\Kstar(\mathcal{U};\bx_0)^* = \{\bzero\}$).
+\end{proposition}
+
+\begin{proof}
+Set $\bx_0 = \bzero$ and pick $\by\in\Kstar(\mathcal{U};\bzero)^*$. Fix a baseline direction $\hat{\be}$ occurring in $\mathcal{U}$, and let $\mathcal{U}_\parallel := \{\bu_k\in\mathcal{U} : \bu_k\parallel\hat{\be}\}$ with frequencies $\omega_k := 2\pi(\bu_k\cdot\hat{\be})\ne 0$. Consider the compact convex slabs
+\[
+K^\pm(L,W) := \{s\hat{\be}+t\hat{\be}^\perp : \pm s\in[0,L],\; |t|\le W\}.
+\]
+Each slab contains $\bzero$, so $\bone_{K^\pm(L,W)}\in\Ustar(\bzero)$. Divide $\widehat{\bone}_{K^\pm(L,W)}(\bu_k)$ by $2W$ and send $W\to\infty$. Every coordinate $\bu_k\notin\mathcal{U}_\parallel$ vanishes, while $\bu_k\in\mathcal{U}_\parallel$ approaches $\frac{\sin(\omega_k L)}{\omega_k}\mp i\frac{1-\cos(\omega_k L)}{\omega_k}$. Dual feasibility for both signs $\pm$ gives
+\[
+A(L) := \sum_{k\in\mathcal{U}_\parallel} \frac{\RePart(y_k)}{\omega_k}\sin(\omega_k L)
+\ge \left|\sum_{k\in\mathcal{U}_\parallel} \frac{\ImPart(y_k)}{\omega_k}\big(1-\cos(\omega_k L)\big)\right| \ge 0
+\qquad \forall\, L > 0.
+\]
+Here $A(L)$ is a bounded nonnegative quasiperiodic sum with zero Besicovitch mean,
+\[
+\lim_{T\to\infty}\frac{1}{T}\int_0^T A(L)\,dL = 0,
+\]
+so its mean square $\frac{1}{2}\sum_{k\in\mathcal{U}_\parallel}(\RePart(y_k)/\omega_k)^2$ vanishes. Thus $\RePart(y_k)=0$ and $A(L)\equiv 0$, so frequency orthogonality forces $\ImPart(y_k)=0$ on $\mathcal{U}_\parallel$. Running this argument over every direction in $\mathcal{U}$ gives $\by=\bzero$, hence $\Kstar(\mathcal{U};\bzero)=\mathbb{C}^M$.
+\end{proof}
+
+\begin{corollary}[Closure-space triviality of unrestricted unit-flux $\Kstar$]\label{cor:1B3}
+Under the distinct-baseline hypothesis of Proposition~\ref{prop:1B2}, even when total flux is fixed to unity ($V(\bzero)=1$), the closure of the projected unit-flux star-shaped set $\mathcal{S}_1(\mathcal{U};\bx_0) := \{V|_{\mathcal{U}} : I\in\Ustar(\bx_0),\; V(\bzero)=1\}\subset\mathbb{C}^M$ is convex and contains an open neighborhood of $\bzero\in\mathbb{C}^M$. Consequently, every finite visibility vector $\bV\in(\mathbb{C}^*)^M$ can be approximated arbitrarily closely up to a common positive scale factor $\lambda>0$ by unit-flux star-shaped images. Because closure phases $\psi_{abc}$ and log closure amplitudes $\ln A_{abcd}$ discard overall positive flux scaling, fixing total flux alone does not prevent closure-only triviality of the unrestricted $\Kstar$ cone.
+\end{corollary}
+
+\begin{proof}
+If $\bzero\notin\interior\overline{\mathcal{S}_1(\mathcal{U};\bx_0)}$, the Hahn--Banach separation theorem in $\mathbb{C}^M$ produces $\by\ne\bzero$ with $\RePart\langle\by,\bV\rangle\ge 0$ on $\mathcal{S}_1$ and hence on $\Kstar(\mathcal{U};\bx_0)$, contradicting Proposition~\ref{prop:1B2}. Thus for any $\bV\in(\mathbb{C}^*)^M$ there exists $\lambda>0$ with $\lambda\bV\in\overline{\mathcal{S}_1(\mathcal{U};\bx_0)}$, preserving all closure phases and log closure amplitudes identically.
+\end{proof}
+
+Corollary~\ref{cor:1B3} carries an essential methodological consequence: whereas visibility-domain linear witnesses retaining total flux $V(\bzero)\le V_0^{\max}$ (\S\ref{subsec:farkas-audit}) certify separation over all $R\in[0,\infty)$ for $\Krad$, every closure-only test against $\Kstar$ (\S\S\ref{sec:methods}--\ref{sec:array-design}) strictly applies to a bounded-support finite dictionary ($\Kstardict$, $R\le R_{\max}$), not the unrestricted unbounded-support cone.
+
+\subsection{Convex-hull collapse of asymmetric convex sets, the centrosymmetric Brunn--Minkowski cone, and sampling lemmas}\label{subsec:brunn-minkowski}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  scale=1.0
+]
+\definecolor{colH}{RGB}{15,65,135}
+\definecolor{colSinc}{RGB}{18,122,112}
+\definecolor{colJ0}{RGB}{24,118,54}
+\definecolor{colBow}{RGB}{168,32,40}
+
+\draw[line width=0.65pt, black!85] (0,0) rectangle (11.4,5.4);
+\draw[black!10, line width=0.4pt] (0,0.159) -- (11.4,0.159);
+\draw[black!75, line width=0.5pt] (0,0.159) -- (-0.10,0.159);
+\node[anchor=east, font=\scriptsize] at (-0.13,0.159) {$-0.6$};
+\draw[black!10, line width=0.4pt] (0,0.794) -- (11.4,0.794);
+\draw[black!75, line width=0.5pt] (0,0.794) -- (-0.10,0.794);
+\node[anchor=east, font=\scriptsize] at (-0.13,0.794) {$-0.4$};
+\draw[black!10, line width=0.4pt] (0,1.429) -- (11.4,1.429);
+\draw[black!75, line width=0.5pt] (0,1.429) -- (-0.10,1.429);
+\node[anchor=east, font=\scriptsize] at (-0.13,1.429) {$-0.2$};
+\draw[black!45, line width=0.55pt] (0,2.065) -- (11.4,2.065);
+\draw[black!75, line width=0.5pt] (0,2.065) -- (-0.10,2.065);
+\node[anchor=east, font=\scriptsize] at (-0.13,2.065) {$0.0$};
+\draw[black!10, line width=0.4pt] (0,2.700) -- (11.4,2.700);
+\draw[black!75, line width=0.5pt] (0,2.700) -- (-0.10,2.700);
+\node[anchor=east, font=\scriptsize] at (-0.13,2.700) {$+0.2$};
+\draw[black!10, line width=0.4pt] (0,3.335) -- (11.4,3.335);
+\draw[black!75, line width=0.5pt] (0,3.335) -- (-0.10,3.335);
+\node[anchor=east, font=\scriptsize] at (-0.13,3.335) {$+0.4$};
+\draw[black!10, line width=0.4pt] (0,3.971) -- (11.4,3.971);
+\draw[black!75, line width=0.5pt] (0,3.971) -- (-0.10,3.971);
+\node[anchor=east, font=\scriptsize] at (-0.13,3.971) {$+0.6$};
+\draw[black!10, line width=0.4pt] (0,4.606) -- (11.4,4.606);
+\draw[black!75, line width=0.5pt] (0,4.606) -- (-0.10,4.606);
+\node[anchor=east, font=\scriptsize] at (-0.13,4.606) {$+0.8$};
+\draw[black!10, line width=0.4pt] (0,5.241) -- (11.4,5.241);
+\draw[black!75, line width=0.5pt] (0,5.241) -- (-0.10,5.241);
+\node[anchor=east, font=\scriptsize] at (-0.13,5.241) {$+1.0$};
+\draw[black!10, line width=0.4pt] (0.000,0) -- (0.000,5.4);
+\draw[black!75, line width=0.5pt] (0.000,0) -- (0.000,-0.10);
+\node[anchor=north, font=\scriptsize] at (0.000,-0.12) {$0$};
+\draw[black!10, line width=0.4pt] (1.900,0) -- (1.900,5.4);
+\draw[black!75, line width=0.5pt] (1.900,0) -- (1.900,-0.10);
+\node[anchor=north, font=\scriptsize] at (1.900,-0.12) {$2$};
+\draw[black!10, line width=0.4pt] (3.800,0) -- (3.800,5.4);
+\draw[black!75, line width=0.5pt] (3.800,0) -- (3.800,-0.10);
+\node[anchor=north, font=\scriptsize] at (3.800,-0.12) {$4$};
+\draw[black!10, line width=0.4pt] (5.700,0) -- (5.700,5.4);
+\draw[black!75, line width=0.5pt] (5.700,0) -- (5.700,-0.10);
+\node[anchor=north, font=\scriptsize] at (5.700,-0.12) {$6$};
+\draw[black!10, line width=0.4pt] (7.600,0) -- (7.600,5.4);
+\draw[black!75, line width=0.5pt] (7.600,0) -- (7.600,-0.10);
+\node[anchor=north, font=\scriptsize] at (7.600,-0.12) {$8$};
+\draw[black!10, line width=0.4pt] (9.500,0) -- (9.500,5.4);
+\draw[black!75, line width=0.5pt] (9.500,0) -- (9.500,-0.10);
+\node[anchor=north, font=\scriptsize] at (9.500,-0.12) {$10$};
+\draw[black!10, line width=0.4pt] (11.400,0) -- (11.400,5.4);
+\draw[black!75, line width=0.5pt] (11.400,0) -- (11.400,-0.10);
+\node[anchor=north, font=\scriptsize] at (11.400,-0.12) {$12$};
+
+\node[anchor=north, font=\footnotesize] at (5.7, -0.48) {Dimensionless spatial frequency $\xi$};
+\node[rotate=90, anchor=south, font=\footnotesize] at (-0.85, 2.70) {Normalized real visibility};
+\draw[colH, line width=1.35pt] (0.000,5.241) -- (0.095,5.237) -- (0.190,5.225) -- (0.285,5.206) -- (0.380,5.178) -- (0.475,5.143) -- (0.570,5.100) -- (0.665,5.051) -- (0.760,4.994) -- (0.855,4.930) -- (0.950,4.860) -- (1.045,4.784) -- (1.140,4.703) -- (1.235,4.616) -- (1.330,4.524) -- (1.425,4.428) -- (1.520,4.328) -- (1.615,4.224) -- (1.710,4.117) -- (1.805,4.008) -- (1.900,3.897) -- (1.995,3.784) -- (2.090,3.670) -- (2.185,3.556) -- (2.280,3.442) -- (2.375,3.328) -- (2.470,3.215) -- (2.565,3.104) -- (2.660,2.994) -- (2.755,2.887) -- (2.850,2.783) -- (2.945,2.681) -- (3.040,2.584) -- (3.135,2.490) -- (3.230,2.400) -- (3.325,2.314) -- (3.420,2.233) -- (3.515,2.157) -- (3.610,2.086) -- (3.705,2.020) -- (3.800,1.960) -- (3.895,1.905) -- (3.990,1.855) -- (4.085,1.811) -- (4.180,1.772) -- (4.275,1.739) -- (4.370,1.710) -- (4.465,1.687) -- (4.560,1.670) -- (4.655,1.657) -- (4.750,1.648) -- (4.845,1.645) -- (4.940,1.645) -- (5.035,1.650) -- (5.130,1.658) -- (5.225,1.670) -- (5.320,1.685) -- (5.415,1.703) -- (5.510,1.724) -- (5.605,1.747) -- (5.700,1.772) -- (5.795,1.798) -- (5.890,1.826) -- (5.985,1.855) -- (6.080,1.884) -- (6.175,1.914) -- (6.270,1.944) -- (6.365,1.974) -- (6.460,2.004) -- (6.555,2.033) -- (6.650,2.060) -- (6.745,2.087) -- (6.840,2.113) -- (6.935,2.137) -- (7.030,2.159) -- (7.125,2.179) -- (7.220,2.198) -- (7.315,2.214) -- (7.410,2.229) -- (7.505,2.241) -- (7.600,2.251) -- (7.695,2.259) -- (7.790,2.265) -- (7.885,2.268) -- (7.980,2.270) -- (8.075,2.269) -- (8.170,2.266) -- (8.265,2.262) -- (8.360,2.255) -- (8.455,2.247) -- (8.550,2.238) -- (8.645,2.227) -- (8.740,2.215) -- (8.835,2.202) -- (8.930,2.187) -- (9.025,2.173) -- (9.120,2.157) -- (9.215,2.141) -- (9.310,2.125) -- (9.405,2.109) -- (9.500,2.092) -- (9.595,2.076) -- (9.690,2.061) -- (9.785,2.045) -- (9.880,2.031) -- (9.975,2.017) -- (10.070,2.004) -- (10.165,1.992) -- (10.260,1.981) -- (10.355,1.971) -- (10.450,1.963) -- (10.545,1.955) -- (10.640,1.949) -- (10.735,1.944) -- (10.830,1.941) -- (10.925,1.939) -- (11.020,1.938) -- (11.115,1.938) -- (11.210,1.940) -- (11.305,1.942) -- (11.400,1.946);
+\draw[colSinc, line width=1.20pt, dashed] (0.000,5.241) -- (0.095,5.236) -- (0.190,5.220) -- (0.285,5.194) -- (0.380,5.157) -- (0.475,5.110) -- (0.570,5.054) -- (0.665,4.988) -- (0.760,4.913) -- (0.855,4.829) -- (0.950,4.738) -- (1.045,4.638) -- (1.140,4.532) -- (1.235,4.419) -- (1.330,4.301) -- (1.425,4.177) -- (1.520,4.049) -- (1.615,3.918) -- (1.710,3.783) -- (1.805,3.647) -- (1.900,3.509) -- (1.995,3.370) -- (2.090,3.232) -- (2.185,3.095) -- (2.280,2.959) -- (2.375,2.825) -- (2.470,2.695) -- (2.565,2.568) -- (2.660,2.445) -- (2.755,2.327) -- (2.850,2.214) -- (2.945,2.107) -- (3.040,2.007) -- (3.135,1.913) -- (3.230,1.826) -- (3.325,1.746) -- (3.420,1.674) -- (3.515,1.610) -- (3.610,1.553) -- (3.705,1.505) -- (3.800,1.464) -- (3.895,1.431) -- (3.990,1.406) -- (4.085,1.388) -- (4.180,1.378) -- (4.275,1.375) -- (4.370,1.379) -- (4.465,1.389) -- (4.560,1.405) -- (4.655,1.428) -- (4.750,1.456) -- (4.845,1.488) -- (4.940,1.525) -- (5.035,1.566) -- (5.130,1.610) -- (5.225,1.657) -- (5.320,1.707) -- (5.415,1.758) -- (5.510,1.810) -- (5.605,1.863) -- (5.700,1.917) -- (5.795,1.970) -- (5.890,2.022) -- (5.985,2.073) -- (6.080,2.123) -- (6.175,2.170) -- (6.270,2.215) -- (6.365,2.257) -- (6.460,2.296) -- (6.555,2.331) -- (6.650,2.363) -- (6.745,2.391) -- (6.840,2.415) -- (6.935,2.435) -- (7.030,2.450) -- (7.125,2.462) -- (7.220,2.469) -- (7.315,2.472) -- (7.410,2.471) -- (7.505,2.466) -- (7.600,2.458) -- (7.695,2.445) -- (7.790,2.429) -- (7.885,2.410) -- (7.980,2.388) -- (8.075,2.363) -- (8.170,2.336) -- (8.265,2.307) -- (8.360,2.276) -- (8.455,2.244) -- (8.550,2.210) -- (8.645,2.176) -- (8.740,2.142) -- (8.835,2.107) -- (8.930,2.073) -- (9.025,2.040) -- (9.120,2.007) -- (9.215,1.976) -- (9.310,1.946) -- (9.405,1.918) -- (9.500,1.892) -- (9.595,1.868) -- (9.690,1.847) -- (9.785,1.828) -- (9.880,1.812) -- (9.975,1.799) -- (10.070,1.788) -- (10.165,1.781) -- (10.260,1.776) -- (10.355,1.775) -- (10.450,1.776) -- (10.545,1.780) -- (10.640,1.787) -- (10.735,1.797) -- (10.830,1.809) -- (10.925,1.823) -- (11.020,1.839) -- (11.115,1.858) -- (11.210,1.878) -- (11.305,1.900) -- (11.400,1.923);
+\draw[colJ0, line width=1.35pt] (0.000,5.241) -- (0.095,5.233) -- (0.190,5.209) -- (0.285,5.170) -- (0.380,5.115) -- (0.475,5.046) -- (0.570,4.962) -- (0.665,4.864) -- (0.760,4.753) -- (0.855,4.630) -- (0.950,4.495) -- (1.045,4.351) -- (1.140,4.197) -- (1.235,4.034) -- (1.330,3.865) -- (1.425,3.691) -- (1.520,3.511) -- (1.615,3.329) -- (1.710,3.145) -- (1.805,2.960) -- (1.900,2.776) -- (1.995,2.594) -- (2.090,2.415) -- (2.185,2.241) -- (2.280,2.073) -- (2.375,1.911) -- (2.470,1.757) -- (2.565,1.612) -- (2.660,1.477) -- (2.755,1.352) -- (2.850,1.239) -- (2.945,1.137) -- (3.040,1.048) -- (3.135,0.971) -- (3.230,0.908) -- (3.325,0.857) -- (3.420,0.820) -- (3.515,0.797) -- (3.610,0.786) -- (3.705,0.788) -- (3.800,0.803) -- (3.895,0.830) -- (3.990,0.869) -- (4.085,0.918) -- (4.180,0.978) -- (4.275,1.047) -- (4.370,1.124) -- (4.465,1.209) -- (4.560,1.301) -- (4.655,1.398) -- (4.750,1.501) -- (4.845,1.606) -- (4.940,1.714) -- (5.035,1.824) -- (5.130,1.934) -- (5.225,2.043) -- (5.320,2.150) -- (5.415,2.255) -- (5.510,2.356) -- (5.605,2.452) -- (5.700,2.543) -- (5.795,2.628) -- (5.890,2.706) -- (5.985,2.776) -- (6.080,2.838) -- (6.175,2.891) -- (6.270,2.935) -- (6.365,2.970) -- (6.460,2.996) -- (6.555,3.012) -- (6.650,3.018) -- (6.745,3.015) -- (6.840,3.002) -- (6.935,2.980) -- (7.030,2.950) -- (7.125,2.911) -- (7.220,2.864) -- (7.315,2.810) -- (7.410,2.749) -- (7.505,2.682) -- (7.600,2.610) -- (7.695,2.533) -- (7.790,2.453) -- (7.885,2.370) -- (7.980,2.284) -- (8.075,2.198) -- (8.170,2.111) -- (8.265,2.025) -- (8.360,1.940) -- (8.455,1.857) -- (8.550,1.778) -- (8.645,1.702) -- (8.740,1.630) -- (8.835,1.564) -- (8.930,1.503) -- (9.025,1.449) -- (9.120,1.401) -- (9.215,1.360) -- (9.310,1.327) -- (9.405,1.301) -- (9.500,1.283) -- (9.595,1.274) -- (9.690,1.272) -- (9.785,1.278) -- (9.880,1.292) -- (9.975,1.313) -- (10.070,1.342) -- (10.165,1.377) -- (10.260,1.419) -- (10.355,1.467) -- (10.450,1.521) -- (10.545,1.579) -- (10.640,1.642) -- (10.735,1.709) -- (10.830,1.778) -- (10.925,1.850) -- (11.020,1.923) -- (11.115,1.997) -- (11.210,2.071) -- (11.305,2.144) -- (11.400,2.216);
+\draw[colBow, line width=1.25pt, dash dot] (0.000,5.241) -- (0.095,5.233) -- (0.190,5.209) -- (0.285,5.170) -- (0.380,5.115) -- (0.475,5.045) -- (0.570,4.961) -- (0.665,4.863) -- (0.760,4.751) -- (0.855,4.626) -- (0.950,4.490) -- (1.045,4.343) -- (1.140,4.186) -- (1.235,4.020) -- (1.330,3.846) -- (1.425,3.666) -- (1.520,3.480) -- (1.615,3.289) -- (1.710,3.096) -- (1.805,2.900) -- (1.900,2.704) -- (1.995,2.508) -- (2.090,2.314) -- (2.185,2.123) -- (2.280,1.936) -- (2.375,1.755) -- (2.470,1.579) -- (2.565,1.411) -- (2.660,1.251) -- (2.755,1.100) -- (2.850,0.959) -- (2.945,0.828) -- (3.040,0.709) -- (3.135,0.602) -- (3.230,0.506) -- (3.325,0.424) -- (3.420,0.354) -- (3.515,0.297) -- (3.610,0.254) -- (3.705,0.223) -- (3.800,0.206) -- (3.895,0.202) -- (3.990,0.210) -- (4.085,0.230) -- (4.180,0.262) -- (4.275,0.305) -- (4.370,0.358) -- (4.465,0.422) -- (4.560,0.495) -- (4.655,0.576) -- (4.750,0.664) -- (4.845,0.760) -- (4.940,0.861) -- (5.035,0.966) -- (5.130,1.076) -- (5.225,1.189) -- (5.320,1.303) -- (5.415,1.419) -- (5.510,1.534) -- (5.605,1.649) -- (5.700,1.762) -- (5.795,1.872) -- (5.890,1.979) -- (5.985,2.082) -- (6.080,2.179) -- (6.175,2.271) -- (6.270,2.357) -- (6.365,2.436) -- (6.460,2.508) -- (6.555,2.573) -- (6.650,2.629) -- (6.745,2.677) -- (6.840,2.717) -- (6.935,2.748) -- (7.030,2.771) -- (7.125,2.785) -- (7.220,2.791) -- (7.315,2.789) -- (7.410,2.779) -- (7.505,2.762) -- (7.600,2.737) -- (7.695,2.705) -- (7.790,2.667) -- (7.885,2.623) -- (7.980,2.574) -- (8.075,2.521) -- (8.170,2.463) -- (8.265,2.402) -- (8.360,2.338) -- (8.455,2.273) -- (8.550,2.206) -- (8.645,2.138) -- (8.740,2.070) -- (8.835,2.003) -- (8.930,1.938) -- (9.025,1.874) -- (9.120,1.813) -- (9.215,1.754) -- (9.310,1.699) -- (9.405,1.649) -- (9.500,1.602) -- (9.595,1.561) -- (9.690,1.524) -- (9.785,1.493) -- (9.880,1.467) -- (9.975,1.447) -- (10.070,1.433) -- (10.165,1.425) -- (10.260,1.423) -- (10.355,1.426) -- (10.450,1.435) -- (10.545,1.449) -- (10.640,1.469) -- (10.735,1.494) -- (10.830,1.523) -- (10.925,1.556) -- (11.020,1.594) -- (11.115,1.635) -- (11.210,1.679) -- (11.305,1.725) -- (11.400,1.774);
+\draw[colH!75, line width=0.55pt, ->] (7.208,3.176) -- (4.969,1.645);
+\fill[colH] (4.879,1.645) circle (2.6pt);
+\node[anchor=west, font=\scriptsize, text=colH!90!black, fill=white, inner sep=1pt] at (7.268,3.176) {$h_{\min} = -0.1323$ ($\xi = j_{2,1}$)};
+\draw[colSinc!75, line width=0.55pt, ->] (5.450,1.207) -- (4.359,1.375);
+\node[diamond, fill=colSinc, inner sep=1.9pt] at (4.269,1.375) {};
+\node[anchor=west, font=\scriptsize, text=colSinc!90!black, fill=white, inner sep=1pt] at (5.510,1.207) {$\operatorname{sinc}_{\min} = -0.2172$};
+\draw[colJ0!75, line width=0.55pt, ->] (6.400,0.699) -- (3.730,0.785);
+\node[rectangle, fill=colJ0, minimum size=4.8pt, inner sep=0pt] at (3.640,0.785) {};
+\node[anchor=west, font=\scriptsize, text=colJ0!90!black, fill=white, inner sep=1pt] at (6.460,0.699) {$J_{0,\min} = -0.4028$ (thin ring)};
+\draw[colBow!75, line width=0.55pt, ->] (6.400,0.222) -- (3.971,0.201);
+\node[regular polygon, regular polygon sides=3, fill=colBow, inner sep=1.7pt] at (3.881,0.201) {};
+\node[anchor=west, font=\scriptsize, text=colBow!90!black, fill=white, inner sep=1pt] at (6.460,0.222) {$V_{\mathrm{bow},\min} = -0.5866$ (bow-tie)};
+\draw[colJ0!85!black, line width=0.75pt, <->] (2.375,1.645) -- (2.375,0.785);
+\draw[black!35, densely dotted] (2.375,1.645) -- (4.879,1.645);
+\draw[black!35, densely dotted] (2.375,0.785) -- (3.640,0.785);
+\node[anchor=east, font=\scriptsize\bfseries, text=colJ0!90!black, fill=white, inner sep=1pt] at (2.295,1.207) {$3.04\times$ gap};
+
+\fill[white, opacity=0.96] (4.95, 3.60) rectangle (11.22, 5.28);
+\draw[black!45, line width=0.5pt] (4.95, 3.60) rectangle (11.22, 5.28);
+\draw[colH, line width=1.35pt] (5.15, 5.02) -- (5.75, 5.02);
+\node[anchor=west, font=\scriptsize] at (5.85, 5.02) {$h(\xi)=2J_1(\xi)/\xi$ (disk / $\mathcal{U}_{\mathrm{star}}$ az.\ avg.)};
+\draw[colSinc, line width=1.20pt, dashed] (5.15, 4.62) -- (5.75, 4.62);
+\node[anchor=west, font=\scriptsize] at (5.85, 4.62) {$\operatorname{sinc}(\xi)$ ($\mathcal{K}_{\mathrm{sym\text{-}BM}}$ rectangle extreme)};
+\draw[colJ0, line width=1.35pt] (5.15, 4.22) -- (5.75, 4.22);
+\node[anchor=west, font=\scriptsize] at (5.85, 4.22) {$J_0(\xi)$ (thin ring shadow)};
+\draw[colBow, line width=1.25pt, dash dot] (5.15, 3.82) -- (5.75, 3.82);
+\node[anchor=west, font=\scriptsize] at (5.85, 3.82) {$V_{\mathrm{bow}}(\xi)$ (asymmetric bow-tie axis)};
+\end{tikzpicture}
+
+\caption{Exact normalized real visibility kernels versus dimensionless spatial frequency $\xi$ (Lemma~\ref{lem:sonine}, Theorems~\ref{thm:1A} and~\ref{thm:2A}), where $\xi=2\pi u R$ for $h(\xi)$ and $J_0(\xi)$, $\xi=2\pi u L$ (rectangle half-width) for $\sinc(\xi)$, and $\xi=2\pi u R_0$ (on-axis $\alpha=0$) for $V_{\mathrm{bow}}(\xi)$. Every star-shaped unimodal image averages azimuthally into the cone generated by $h(\xi)=2J_1(\xi)/\xi$ ($h_{\min}=-0.1323$, $3.04\times$ shallower than the thin-ring Bessel kernel $J_0(\xi)$ at $-0.4028$). Centrosymmetric convex bodies obey the sinc-product representation bounded by $\sinc(\xi)$ ($-0.2172$), whereas an asymmetric bow-tie kernel $V_{\mathrm{bow}}(\xi)=2(\cos\xi+\xi\sin\xi-1)/\xi^2$ plunges to $-0.5866$ along a single axis ($1.456\times$ deeper than a thin ring).}
+\label{fig:kernels}
+\end{figure}
+
+\begin{theorem}[Convex-hull collapse, exact centrosymmetric Brunn--Minkowski cone, and 4-tier hierarchy]\label{thm:2A}
+Let $\widehat{\mathcal{U}} = \{\bzero\}\cup\mathcal{U}$ contain at least one nonzero baseline $\bu_1$, and fix $\bx_0\in\mathbb{R}^2$. Define the centrosymmetric Brunn--Minkowski cone
+\begin{equation}\label{eq:KsymBM-def}
+\KsymBM(\widehat{\mathcal{U}};\bx_0) := \overline{\cone}\!\left\{\big(\widehat{\bone}_K(\bu_k)\big)_{k=0}^M : K\subset\mathbb{R}^2 \text{ compact convex},\;\; K-\bx_0 = -(K-\bx_0)\right\}.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Convex-hull collapse of asymmetric peak-anchored convex indicators)} Drop central symmetry, and the closed convex cone of peak-anchored convex indicators collapses onto $\Kstar$:
+\begin{equation}\label{eq:asym-collapse}
+\overline{\cone}\!\left\{\big(\widehat{\bone}_K(\bu_k)\big)_{k=0}^M : K\subset\mathbb{R}^2 \text{ compact convex},\;\; \bx_0\in K\right\} \equiv \Kstar(\widehat{\mathcal{U}};\bx_0).
+\end{equation}
+In particular, take a single thin isosceles triangle $T_\delta\in\Uqc(\bx_0)$ of apex $\bx_0$ and radius $R_0$. As $\delta\to 0^+$, the real part of its normalized visibility along $\theta=0$ tends to the bow-tie visibility
+\begin{equation}\label{eq:vbow}
+V_{\mathrm{bow}}(\xi) = \RePart\Psi(\xi) = 2\,\frac{\cos\xi + \xi\sin\xi - 1}{\xi^2}, \qquad \xi = 2\pi u R_0 \cos\alpha.
+\end{equation}
+Its global minimum is $V_{\mathrm{bow}}(\xi^*) = -0.5865682833\dots$ at $\xi^* = 4.0855738855\dots$ ($1.4564\times$ deeper than $J_{0,\min} = -0.4027594$ and $4.4343\times$ deeper than $h_{\min} = -0.1322795$). Along $\alpha=\pi/2$ it stays $+1$, while its azimuthal average obeys $\overline{V}_{\bx_0}(u) = h(2\pi u R_0)\ge h_{\min}$ (Figure~\ref{fig:kernels}).
+\item \emph{(Exact centrosymmetric Brunn--Minkowski sinc-product representation and dual floors)} Let $I\in\Usymqc(\bx_0)$ have total flux $F_0 = V(\bzero) > 0$. Along every direction $\hat{\bu}\in S^1$, the Radon projection $P_{\hat{\bu}} I(s)$ is a positive mixture of even nonnegative concave functions on compact intervals $[-L,L]$. Hence there exists a finite nonnegative Borel measure $\eta_{\hat{\bu}}$ on $\{0\le a\le L < \infty\}$ of mass $F_0$ such that
+\begin{equation}\label{eq:sinc-product}
+e^{2\pi i \bu\cdot\bx_0}\,V(\bu) = \int_{0\le a\le L < \infty} \sinc\!\big(\pi\|\bu\|(L+a)\big)\,\sinc\!\big(\pi\|\bu\|(L-a)\big)\,d\eta_{\hat{\bu}}(a,L),
+\end{equation}
+with $\sinc(x) := (\sin x)/x$ ($\sinc(0):=1$); the boundary $a=L$ yields the rectangle kernel $\sinc(2\pi\|\bu\|L)$. Two floors follow at once. Pointwise,
+\[
+\inf_{\bu\ne\bzero} \frac{e^{2\pi i \bu\cdot\bx_0}V(\bu)}{V(\bzero)} \ge \inf_{x>0}\sinc(x) = -0.217233628211222\dots,
+\]
+attained at $x = 4.493409457909064\dots$ by a rectangle along its axes. In azimuthal average,
+\[
+\inf_{u>0}\frac{\overline{V}_{\bx_0}(u)}{V(\bzero)} \ge h_{\min} = -0.132279487396100\dots.
+\]
+Passing to the finite-dimensional closure, every nonzero $\bV\in\KsymBM(\widehat{\mathcal{U}};\bx_0)$ obeys~\eqref{eq:sinc-product} on each nonzero ray $\bu_k$ with $\eta_{\hat{\bu}}(\{0\le a\le L<\infty\}) \le V(\bzero)$ (mass escaping to $L=\infty$ adds only to $\bu=\bzero$). Since $\sinc_{\min} < 0$, the pointwise floor $e^{2\pi i \bu_k\cdot\bx_0}V(\bu_k)/V(\bzero) \ge \sinc_{\min}$ still holds.
+\item \emph{(Strict 4-tier conic hierarchy)} Take any $\widehat{\mathcal{U}}=\{\bzero\}\cup\mathcal{U}$ with at least one nonzero $\bu_1$, and fix $\Sigma\succ 0$. Scaling a centered square of half-side $R_0$ to $2\pi\|\bu_1\|R_0 = 4.493409\dots$ and a bow-tie to $2\pi\|\bu_1\|R_0 = 4.085574\dots$ gives the strict chain
+\begin{equation}\label{eq:cone-hierarchy}
+\Krad(\widehat{\mathcal{U}};\bx_0),\;\; \Kell(\widehat{\mathcal{U}};\bx_0,\Sigma) \subsetneq \KsymBM(\widehat{\mathcal{U}};\bx_0) \subsetneq \Kstar(\widehat{\mathcal{U}};\bx_0) \equiv \overline{\cone}\{\widehat{\bone}_K : K\text{ convex},\; \bx_0\in K\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1).} Fix $0<\delta<\pi$ and form the circular sector
+\[
+S_\delta(R,\theta) := \{\bx_0 + r\hat{\be}_\phi : 0\le r\le R,\; |\phi-\theta|\le\delta/2\}.
+\]
+It is compact, convex, and contains $\bx_0$. As $\delta\to 0^+$, its area-normalized Fourier transform converges pointwise to $e^{-2\pi i \bu\cdot\bx_0}\Psi(\bu;R,\theta)$. Every generator of $\Kstar$ thus lies in the closed convex cone of peak-anchored convex indicators. The reverse inclusion is immediate, since any convex set $K\ni\bx_0$ is star-shaped about $\bx_0$. Averaging $\Psi(\xi)$ and $\Psi(-\xi)$ gives $V_{\mathrm{bow}}(\xi)$, whose unique minimum occurs at $\xi^* = 4.0855738855\dots$
+
+\emph{Part (2).} Translate $\bx_0=\bzero$ and take a centrosymmetric compact convex level set $K_t$. By the one-dimensional Brunn--Minkowski inequality, its chord length $c_t(s) := \mathcal{H}^1(K_t\cap\{\bx\cdot\hat{\bu}=s\})$ is even, nonnegative, and concave on $[-L_t,L_t]$. For $0\le a<L$, define the unit-area symmetric trapezoid
+\[
+\widetilde{T}_{a,L}(s) := \frac{1}{L^2-a^2}\big(\bone_{[-\frac{L+a}{2},\frac{L+a}{2}]} * \bone_{[-\frac{L-a}{2},\frac{L-a}{2}]}\big)(s),
+\qquad
+\widetilde{T}_{L,L}(s) := \frac{1}{2L}\bone_{[-L,L]}(s).
+\]
+Using the Green's function of $-g'' = \delta_a + \delta_{-a}$, we decompose
+\[
+c_t(s) = 2L_t c_t(L_t^-)\widetilde{T}_{L_t,L_t}(s) + \int_{[0,L_t)} \widetilde{T}_{a,L_t}(s)\,d\tilde\mu_t(a),
+\]
+with total mass $\Area(K_t)$. By the Fourier slice and convolution theorems,
+\[
+\widehat{\widetilde{T}}_{a,L}(\rho) = \sinc\big(\pi\rho(L+a)\big)\,\sinc\big(\pi\rho(L-a)\big).
+\]
+Since $|\sinc|\le 1$, this product stays at or above $\inf_{x>0}\sinc(x) = -0.2172336282\dots$. Integrating over $t>0$ keeps total mass $F_0$, while Theorem~\ref{thm:1A} gives the azimuthal floor $h_{\min}$.
+
+\emph{Part (3).} Scaling $R_0$ realizes the three distinct floors $-0.1322795 > -0.2172336 > -0.5865683$ at $\bu_1$, so every inclusion is strict.
+\end{proof}
+
+\begin{remark}[Bounded dictionaries in closure space]\label{rem:bounded-dict}
+Both Theorem~\ref{thm:2A}(1) and Corollary~\ref{cor:1B3} show that empirical closure-space separation between asymmetric convex polygons and star wedges reflects bounded dictionary support ($R\le R_{\max}$, bounded aspect ratios). Throughout \S\S\ref{sec:methods}--\ref{sec:array-design}, we therefore distinguish each finite dictionary explicitly: $\Ksymdict$, $\KBMpoly$ (100 asymmetric convex polygons in \S\ref{subsec:controls} and \S\ref{subsec:global-lb}), $\KBMell$ (120 shifted ellipses in \S\ref{sec:array-design}), $\KstardictTen$ (\S\ref{subsec:controls}, \S\ref{subsec:global-lb}), and $\KstardictEight$ (\S\ref{sec:array-design}).
+\end{remark}
+
+\begin{theorem}[Azimuthal quadrature bounds and two-spot positivity]\label{thm:2B}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Same-circle and annulus quadrature bounds)} Let $I\in\Ustar(\bzero)$ have support in $\|\bx\|\le R_{\max}$ and flux $F_0 = V(\bzero) > 0$. Take angles $\alpha_1 < \dots < \alpha_m$ in $[0,\pi)$ with gaps $h_j := \alpha_{j+1}-\alpha_j$, $\alpha_{m+1}:=\alpha_1+\pi$, $h_0:=h_m$, $\Delta\alpha_{\max} := \max_j h_j$, and weights $w_j := (h_{j-1}+h_j)/(2\pi)$. At constant radius $u_2>0$:
+\begin{equation}\label{eq:quad-circle}
+\sum_{j=1}^m w_j\,\RePart V(u_2,\alpha_j) \ge F_0\!\left(h_{\min} - \frac{1}{24}\big(2\pi u_2 R_{\max}\big)^2 (\Delta\alpha_{\max})^2\right).
+\end{equation}
+For samples at varying radii $u_j>0$ near $u_2$, radial perturbation adds an explicit linear term:
+\begin{equation}\label{eq:quad-annulus}
+\sum_{j=1}^m w_j\,\RePart V(u_j,\alpha_j) \ge F_0\!\left(h_{\min} - \frac{1}{24}\big(2\pi u_2 R_{\max}\big)^2 (\Delta\alpha_{\max})^2 - 2\pi R_{\max}\sum_{j=1}^m w_j |u_j - u_2|\right).
+\end{equation}
+Independently of $R_{\max}$, $V_{\mathrm{bow}}(u,\alpha)\ge 0$ on $|\cos\alpha|\le \xi_0/(2\pi u R_0)$ with $\xi_0 = 2.331122370414423\dots$
+\item \emph{(Perpendicular-ray positivity of collinear two-spot Gaussian jets)} Any collinear two-Gaussian jet $I_{\mathrm{2spot}}(\bx) = w_1 G_{\sigma_1}(\bx-\ba/2) + w_2 G_{\sigma_2}(\bx+\ba/2)$ ($w_1,w_2>0$) satisfies $V_{\mathrm{2spot}}(\bu) = w_1\widehat{G}_{\sigma_1}(\bu) + w_2\widehat{G}_{\sigma_2}(\bu) > 0$ (no visibility null) along the perpendicular ray $\bu\perp\ba$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~(1), set $g(\phi) := \RePart\Psi(2\pi u_2 R\cos\phi)$ ($R\le R_{\max}$). Differentiating twice under the integral sign and applying $|\cos z|\le 1$, $|\sin z|\le |z|$, and $\sin^2\phi+\cos^2\phi\equiv 1$ gives $|g''(\phi)|\le \frac{1}{2}(2\pi u_2 R)^2 \le \frac{1}{2}(2\pi u_2 R_{\max})^2$. The composite trapezoidal error bound $\frac{1}{12}(\Delta\alpha_{\max})^2\|g''\|_\infty$ and Theorem~\ref{thm:1A} give~\eqref{eq:quad-circle}. Because $|\partial_u \RePart V(u,\alpha)| \le \iint 2\pi\|\bx\|I(\bx)\,d^2\bx \le 2\pi F_0 R_{\max}$, replacing $u_2$ by $u_j$ incurs at most $2\pi F_0 R_{\max}\sum_j w_j |u_j-u_2|$, giving~\eqref{eq:quad-annulus}. Part~(2) is immediate at $\bu\cdot\ba = 0$.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:2B}]\label{rem:2B-scope}
+We note two limits on the scope of Theorem~\ref{thm:2B}. Part~(1) requires signed, peak-centered, flux-normalized visibilities of compact sources ($R\le R_{\max}$), rather than closures alone. At EHT parameters ($u_2 = 5\,\mathrm{G}\lambda$, $\Delta\alpha_{\max} = 32.6^\circ$), the discretization term $\frac{1}{24}(2\pi u_2 R_{\max})^2(\Delta\alpha_{\max})^2$ is already near $0.138 \approx |h_{\min}|$ at $R_{\max} = 21\,\mu\text{as}$ and scales as $R_{\max}^2$. Hence Part~(1) explains qualitatively why large azimuthal gaps permit bow-ties, while the ngEHT and BHEX numbers in \S\ref{sec:array-design} come from direct closure optimization. For Part~(2), an asymmetric depression need not produce a real visibility zero on every ray: $I(x,y) = (x^2+y^2)e^{-(x-a)^2-y^2}$ ($a\ne 0$) vanishes at $(0,0)$ inside positive emission, yet along $v=0$ ($k=2\pi u$) its Fourier transform $\pi e^{-k^2/4-iak}(1+a^2-k^2/4-iak)$ has no real zero. A single baseline null also need not flip sampled closure phases, so Stage~2 in \S\ref{subsec:52-audit} is used purely as a parametric template comparison.
+\end{remark}
+
+\subsection{Translation reduction, core flux-fraction bound, and oracle minimax complexity}\label{subsec:closures-minimax}
+
+\begin{theorem}[Translation reduction for amplitudes and $\mathbb{C}^*$-gain-invariant closures]\label{thm:3A}
+Let $\mathcal{G}_{\mathrm{gain}}$ denote the complex station-gain group acting on noiseless visibilities via $(g\cdot V)_{ab} = g_a\overline{g_b} V_{ab}$ ($g_a\in\mathbb{C}^*$). Let $\Pi_{\mathrm{amp}}(\bV) := (\{|V_{ab}|\})$ denote visibility amplitudes, and on the open set of nonzero sampled visibilities $(\mathbb{C}^*)^M$ let $\Pi_{\mathrm{cl}}(\bV) := (\{\psi_{abc}\},\{\ln A_{abcd}\})$ denote the $\mathbb{C}^*$-gain-invariant closure map~\cite{Thyagarajan2022}. Then for every $\mathcal{K}\in\{\Krad,\Kell(\Sigma),\KsymBM,\Kstar\}$:
+\begin{equation}\label{eq:trans-red}
+\begin{aligned}
+\Pi_{\mathrm{amp}}\!\left(\bigcup_{\bx_0\in\mathbb{R}^2} \mathcal{K}(\mathcal{U};\bx_0)\right) &= \Pi_{\mathrm{amp}}\!\big(\mathcal{K}(\mathcal{U};\bzero)\big), \\
+\Pi_{\mathrm{cl}}\!\left(\bigcup_{\bx_0\in\mathbb{R}^2} \big(\mathcal{K}(\mathcal{U};\bx_0)\cap(\mathbb{C}^*)^M\big)\right) &= \Pi_{\mathrm{cl}}\!\big(\mathcal{K}(\mathcal{U};\bzero)\cap(\mathbb{C}^*)^M\big).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Replacing $I(\bx)$ by $I(\bx-\bx_0)$ multiplies $V_{ab}$ by $e^{-2\pi i(\br_a-\br_b)\cdot\bx_0} = g_a\overline{g_b}$, where $\br_a,\br_b$ are projected station vectors in wavelengths, $\bu_{ab}=\br_a-\br_b$, and $g_a = e^{-2\pi i \br_a\cdot\bx_0}\in U(1)$. Since $g\in\mathcal{G}_{\mathrm{gain}}$ has unit modulus, $|V_{ab}|$ is unchanged, and $\psi_{abc}$ and $\ln A_{abcd}$ are unchanged whenever $V_{ab}\ne 0$.
+\end{proof}
+
+\begin{theorem}[Exact signed azimuthal-average core flux-fraction bound]\label{thm:3B}
+Let $I\in L^1(\mathbb{R}^2;\mathbb{R}_{\ge 0})$ have compact flux $F_{\mathrm{compact}} > 0$ and write $I = F_{\mathrm{compact}}[\beta I_{\mathrm{core}} + (1-\beta)I_{\mathrm{excess}}]$ around $\bx_c$ with $\beta\in[0,1]$, where $I_{\mathrm{core}}\in\Ustar(\bx_c)$ and $I_{\mathrm{excess}}\ge 0$ have unit flux. By Lemma~\ref{lem:sonine}(2), $\overline{V}_{\bx_c,\mathrm{excess}}(u) = \iint I_{\mathrm{excess}}(\bx)J_0(2\pi u\|\bx-\bx_c\|)\,d^2\bx \ge J_{0,\min}$, and by Theorem~\ref{thm:1A}, $\overline{V}_{\bx_c,\mathrm{core}}(u) \ge h_{\min}$. Hence if $\overline{V}_{\bx_c}(u)/F_{\mathrm{compact}} = -\eta < h_{\min}$, then
+\begin{equation}\label{eq:beta-bound}
+\beta \le \frac{|J_{0,\min}| - \eta}{|J_{0,\min}| - |h_{\min}|} = \frac{0.4027593957 - \eta}{0.2704799083} < 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By linearity of $\overline{V}_{\bx_c}$, $-\eta \ge -\beta|h_{\min}| - (1-\beta)|J_{0,\min}|$, which gives~\eqref{eq:beta-bound}.
+\end{proof}
+
+Since sparse VLBI closures do not directly supply $\overline{V}_{\bx_c}(u)/F_{\mathrm{compact}}$, the pixel-center cavity profiles in \S\ref{subsec:cavity-profile} are fitted directly on a discrete pixel dictionary rather than via Theorem~\ref{thm:3B}.
+
+\begin{theorem}[Finite-SNR oracle minimax separation complexity under complex Gaussian visibility noise]\label{thm:4}
+Let $\mathcal{K}\subset\mathbb{C}^{M+1}$ be a closed convex cone and $\bV_1\notin\mathcal{K}$ a fixed alternative observed under $\bV_{\mathrm{obs}} = \bV_1 + \beps$, $\beps\sim\mathcal{CN}(\bzero,\sigma^2\bI)$ (real variance $\sigma^2/2$ per real and imaginary component). Set $\delta_{\mathcal{K}}(\bV_1) := \inf_{\bV_0\in\mathcal{K}}\|\bV_1 - \bV_0\|_2 > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(Minimax lower bound)} Writing $\Phi$ for the standard normal cumulative distribution function, every hypothesis test $\phi$ for $H_0:\bV\in\mathcal{K}$ versus $H_1:\bV=\bV_1$ satisfies
+\begin{equation}\label{eq:minimax-lb}
+\sup_{\bV_0\in\mathcal{K}} \mathbb{P}_{\bV_0}(\phi=1) + \mathbb{P}_{\bV_1}(\phi=0)
+\ge 2\Phi\!\left(-\frac{\delta_{\mathcal{K}}(\bV_1)}{\sqrt{2}\,\sigma}\right)
+= \erfc\!\left(\frac{\delta_{\mathcal{K}}(\bV_1)}{2\sigma}\right)
+\ge \frac{1}{2}\exp\!\left(-\frac{\delta_{\mathcal{K}}(\bV_1)^2}{\sigma^2}\right).
+\end{equation}
+\item \emph{(Matching oracle upper bound)} Take the unit-norm dual vector $\hat{\by}^*\in\mathcal{K}^*$ attaining $\delta_{\mathcal{K}}(\bV_1)$, chosen independently of $\bV_{\mathrm{obs}}$, and define the linear test statistic and threshold
+\[
+T(\bV_{\mathrm{obs}}) := -\RePart\langle\hat{\by}^*,\bV_{\mathrm{obs}}\rangle,
+\qquad
+\tau_\alpha := \frac{\sigma}{\sqrt{2}}\Phi^{-1}(1-\alpha).
+\]
+Then $\sup_{\bV_0\in\mathcal{K}}\mathbb{P}_{\bV_0}(T > \tau_\alpha)\le\alpha$, while the Type-II error stays at most $\alpha$ once $\delta_{\mathcal{K}}(\bV_1)/\sigma \ge \sqrt{2}\,\Phi^{-1}(1-\alpha)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from the Neyman--Pearson lemma and Bretagnolle--Huber applied to $\mathcal{CN}(\Pi_{\mathcal{K}}(\bV_1),\sigma^2\bI)$ against $\mathcal{CN}(\bV_1,\sigma^2\bI)$, which have $\mathrm{KL} = \delta_{\mathcal{K}}^2/\sigma^2$. Part~(2) uses $-\RePart\langle\hat{\by}^*,\bV_0\rangle\le 0$ for $\bV_0\in\mathcal{K}$ and $-\RePart\langle\hat{\by}^*,\beps\rangle\sim\mathcal{N}(0,\sigma^2/2)$.
+\end{proof}
+
+\begin{remark}[Calibration scope]\label{rem:calibration}
+Theorem~\ref{thm:4}(2) assumes additive complex Gaussian visibility noise. Network-calibrated EHT data instead give scan-averaged debiased amplitudes with closure-derived signs ($s_k |V_k^{\mathrm{scan}}|$), which are non-Gaussian signed visibilities. Simultaneous low and high bands also observe the same sky with shared station gains and non-closing systematics; low-to-high splits therefore check thermal-noise overfitting without giving an independent Gaussian draw. Accordingly, the Table~\ref{tab:farkas} scores are conditional descriptive indices, not calibrated Theorem~\ref{thm:4} $p$-values.
+\end{remark}
+
+\section{Observational Reduction, Statistical Metrics, and Synthetic Controls}\label{sec:methods}
+
+\subsection{Data reduction and closure statistics}\label{subsec:reduction}
+
+We analyze 52 public network-calibrated Stokes~$I$ EHT datasets from official EHT public data releases: M87* 2017 (8 tracks: 4 days $\times$ low/high band, HOPS), M87* 2018 (24 tracks: Days 111, 112, 115 $\times$ 4 bands b1--b4 $\times$ HOPS/CASA), Sgr~A* 2017 (8 tracks: Days 096--097 $\times$ low/high $\times$ HOPS/CASA, audited raw, diffractively de-scattered using the Johnson et~al.~\cite{Johnson2018} scattering kernel, and in 100-minute static quiet windows), 3C~279 2017~\cite{Kim2020} (8 tracks: 4 days $\times$ low/high, HOPS), and Centaurus~A 2017~\cite{Janssen2021} (4 tracks: Day 100 $\times$ low/high $\times$ HOPS/CASA); here HOPS and CASA denote the two independent EHT calibration pipelines~\cite{EHT2019,EHT2024}. Visibilities are reduced in 120\,s scans by averaging debiased baseline moduli and computing scan-weighted mean baseline vectors $(u_{\mathrm{mean}},v_{\mathrm{mean}})$, flagging zero or sub-threshold baselines. Within each scan of $N_s$ stations, we build a minimal algebraically independent basis of up to $(N_s-1)(N_s-2)/2$ closure phases (CP) and $N_s(N_s-3)/2$ log closure amplitudes (logCA) from a maximum-SNR spanning tree (reduced according to the graph cycle rank when baselines are flagged). Nominal non-closing systematic floors are added in quadrature ($\sigma_{\mathrm{sys,CP}} = 3^\circ$, $\sigma_{\mathrm{sys,logCA}} = 0.05$) and swept monotonically from $(2^\circ,3\%)$ to $(8^\circ,15\%)$.
+
+Throughout Tables~\ref{tab:flagship-diag}--\ref{tab:cov} (and underlying the synthetic rejection rates in Table~\ref{tab:controls}), we report raw closure $\chi^2$ and degrees of freedom ($\nu = N_{\mathrm{CP}} + N_{\mathrm{logCA}}$), whereas Table~\ref{tab:farkas} reports linear visibility-domain Farkas witness scores defined in \S\ref{subsec:farkas-method}. Summary Gaussian-equivalent scores $Z$ for closure $\chi^2$ use exact upper-tail inversion $Z = \Phi^{-1}(1 - P(\chi^2_\nu \ge \chi^2))$ for $Z < 8$, transitioning smoothly to the Wilson--Hilferty cube-root formula
+\begin{equation}\label{eq:wilson-hilferty}
+Z_{\mathrm{WH}}(\chi^2,\nu) = \frac{(\chi^2/\nu)^{1/3} - \big(1 - \frac{2}{9\nu}\big)}{\sqrt{2/(9\nu)}} \qquad (\chi^2 > \nu).
+\end{equation}
+Two caveats apply throughout: (i) large $Z_{\mathrm{WH}}$ values ($Z>30$) serve as monotone descriptive effect-size indices rather than calibrated $p$-values; and (ii) because closure-space optimization is non-convex, multi-start residuals (diagonal or correlated) give upper bounds on the dictionary infimum $\inf_{\bV\in\mathcal{K}^{\mathrm{dict}}}\chi^2_{\mathrm{cl}}(\bV)$. To remove local-minimum ambiguity for the full centrosymmetric class $I(\bx)=I(-\bx)$, \S\ref{subsec:global-lb} computes exact deterministic global closure-phase lower bounds over all real-valued centrosymmetric visibilities without any dictionary or optimizer.
+
+\subsection{Broadband continuum-certified rational Farkas witnesses}\label{subsec:farkas-method}
+
+To build all-radius rational dual witnesses for $\Krad(\widehat{\mathcal{U}};\bzero)$ over $R\in[0,\infty)$, we pair closure-derived radial signs with a continuum linear program and proved outward-rounded interval verification (full analytic enclosure details and polygon Fourier benchmarks are given in Appendix~\ref{app:interval-polygons}):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Scan-center surrogate, sign resolution, and broadband interior filtering:} Because the reducer averages debiased moduli across integrations within each 120\,s scan while $h(2\pi u_{\mathrm{mean}} R)$ is evaluated at the scan-weighted mean baseline length $u_{\mathrm{mean}}$, our radial certificates are explicitly conditioned on this scan-center surrogate, the sign assignment, and total flux cap $V(\bzero)\le 1.50\,\mathrm{Jy}$. Under $H_0: I\in\Urad(\bzero)$, $V(\bu)$ is real and radial, so its sign $s(u)\in\{+1,-1\}$ is fixed to $+1$ on the core $u < 2.5\,\mathrm{G}\lambda$ with a negative second-lobe bracket $[u_1,u_2]$ chosen to maximize $E(s) = \sum_t (\cos\psi_t/\sigma_{\psi,t}^2) s(u_{e_1})s(u_{e_2})s(u_{e_3})$ over all observed triangles. The cosine-weighted triangle sign consistency is
+\begin{equation}\label{eq:Ccos}
+C_{\cos}(s) := \frac{\sum_{t:\, s(u_{e_1})s(u_{e_2})s(u_{e_3}) = \sgn(\cos\psi_t)} |\cos\psi_t|/\sigma_{\psi,t}^2}{\sum_t |\cos\psi_t|/\sigma_{\psi,t}^2}.
+\end{equation}
+To prevent the linear program from exploiting narrow baseline pairs straddling $u_1$ or $u_2$, we exclude a $\pm 0.35\,\mathrm{G}\lambda$ buffer around both boundaries, so every witness contrasts positive baselines (short core $1.25$--$1.48\,\mathrm{G}\lambda$, plus $2.91\,\mathrm{G}\lambda$ on 2017 Day~101 high band and third-lobe $7.05\,\mathrm{G}\lambda$ on 2017 Day~095 high band) against the broadband negative second lobe ($3.30$--$7.13\,\mathrm{G}\lambda$).
+\item \emph{Continuum LP, proved interval enclosures, and exact rational gaps:} Splitting $y_k = y_k^+ - y_k^-$ ($y_k^\pm \ge 0$) under the thermal $\ell_1$ normalization constraint $\sum_{k=1}^M \sigma_k(y_k^+ + y_k^-) \le 1$, we solve an LP for $(y_0,\by^+,\by^-)\in\mathbb{R}_{\ge 0}^{1+2M}$ minimizing the worst-case $\pm 15\%$ gain-box objective
+\[
+y_0 V_0^{\max} + \sum_k \max_{g\in[0.85^2,1.15^2]} y_k g s_k |V_k| \qquad (V_0^{\max}=1.50\,\mathrm{Jy})
+\]
+subject to global positivity over $R\in[0,\infty)$. Set
+\[
+\Delta_{\mathrm{box}} := -y_0 V_0^{\max} - \sum_k \max_{g\in[0.85^2,1.15^2]} y_k g s_k |V_k|,
+\qquad
+\Delta_{\mathrm{nom}} := -y_0 V_0^{\max} - \sum_k y_k s_k |V_k|.
+\]
+Normalizing these gain-box and nominal gaps by the thermal standard error yields the Table~\ref{tab:farkas} scores
+\[
+Z_{\mathrm{box}} := \frac{\Delta_{\mathrm{box}}}{\big(\sum_k y_k^2 \sigma_k^2\big)^{1/2}},
+\qquad
+Z_{\mathrm{nom}} := \frac{\Delta_{\mathrm{nom}}}{\big(\sum_k y_k^2 \sigma_k^2\big)^{1/2}},
+\]
+and similarly $Z_{\mathrm{OOS}}$ when a frozen low-band witness is evaluated on matched high-band baselines. Each rational vector (denominator $10^7$) is checked in outward-rounded $80$-digit interval arithmetic, using alternating Taylor sums with Leibniz remainders for $x\le 25$ and the Hankel expansion with Watson~\cite[\S 7.32]{Watson1944} remainders for $x>25$. We evaluate 1,200 contiguous midpoint cells on $[0.30,3000]\,\mu\text{as}$ plus an off-grid check at $R=275.5\,\mu\text{as}$ (Appendix~\ref{app:interval-polygons}), and verify all gain-box and nominal gaps in exact $\mathbb{Q}$-arithmetic. For low-to-high splits, we retain only low-band scan-baseline pairs passing the high-band SNR cut (matched counts in Table~\ref{tab:farkas}) and evaluate the frozen bracket $[u_{1,\mathrm{lo}},u_{2,\mathrm{lo}}]$ at the high-band lengths $u_{\mathrm{hi}}$.
+\end{enumerate}
+
+\subsection{Warm-started bounded-dictionary synthetic controls}\label{subsec:controls}
+
+In closure space we fit five bounded-support null dictionaries, each including an extended jet component: radial Airy disks $\Kraddict(\bzero)$; elliptical disks $\Kelldict(\bzero)$ screened on 5 axis ratios $q\in\{0.85,0.72,0.60,0.48,0.36\}$ by 12 position angles plus circular $(1.0,0)$ before continuous $(q,\mathrm{PA})$ L-BFGS-B refinement; centrosymmetric polygons and ellipses $\Ksymdict(\bzero)$; 100 bounded-aspect peak-anchored asymmetric convex polygons $\KBMpoly(\bzero)$ with $\bzero\in\interior(K)$ and $R\le 60\,\mu\text{as}$; and an 18-azimuth by 10-radius pie-slice wedge dictionary $\KstardictTen(\bzero)$. Optimization uses warm-started L-BFGS-B with analytic Wirtinger gradients, which agree with central finite differences to maximum relative error $6.72\times 10^{-6}$ (diagonal) and $3.45\times 10^{-6}$ (correlated). Table~\ref{tab:controls} summarizes 40 synthetic trials per model on the M87* 2017 Day~101 tracks ($\sigma_{\mathrm{sys}} = 2.3^\circ, 5\%$).
+
+\begin{table}[t!]
+\centering
+\caption{Synthetic control audit (40 trials per model on M87* 2017 Day~101 tracks; $\sigma_{\mathrm{sys}}=2.3^\circ, 5\%$). Entries report the $Z > 5\sigma$ rejection rate and median $Z$ in parentheses.}
+\label{tab:controls}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Synthetic model class (40 trials each) & $\Kraddict$ & $\Kelldict$ & $\Ksymdict$ & $\KBMpoly$ & $\KstardictTen$ \\
+\midrule
+Ctrl-A: Circular disk + $500\,\mu\text{as}$ jet (all 5) & 17.5\% (0.0) & 5.0\% (0.0) & 2.5\% (0.0) & \textbf{0.0\% (0.0)} & \textbf{0.0\% (0.0)} \\
+Ctrl-B: Elliptical disk $q\sim[0.45,0.80]$ + jet & 100.0\% (39.0) & 12.5\% (1.3) & 5.0\% (0.0) & \textbf{0.0\% (0.0)} & \textbf{0.0\% (0.0)} \\
+Ctrl-SymBM: Centrosymmetric hexagon + jet & 75.0\% (14.5) & 12.5\% (0.8) & 7.5\% (0.0) & \textbf{0.0\% (0.0)} & \textbf{0.0\% (0.0)} \\
+Ctrl-BM: Asym.\ pentagon + jet & 100.0\% (26.6) & 95.0\% (23.2) & 90.0\% (22.7) & \textbf{0.0\% (0.0)} & \textbf{0.0\% (0.0)} \\
+Ctrl-C: Non-convex star core-jet ($\Kstar$) & 100.0\% (57.3) & 100.0\% (48.3) & 100.0\% (48.3) & 100.0\% (10.8) & \textbf{0.0\% (0.0)} \\
+Pos-D: Smooth crescent ($R=21\,\mu\text{as}$) & 100.0\% (139.9) & 100.0\% (132.3) & 100.0\% (132.3) & 100.0\% (31.6) & 0.0\% (0.0) \\
+Pos-GRM: Turbulent crescent + hotspot & 100.0\% (162.3) & 100.0\% (158.5) & 100.0\% (158.0) & 100.0\% (23.0) & 0.0\% (0.0) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three control findings stand out. First, $\KstardictTen(\bzero)$ achieves $0.0\%$ false positives (median $Z = 0.0$, 200/200) across all five shadowless nulls, and $\KBMpoly(\bzero)$ achieves $0.0\%$ false positives (median $Z = 0.0$, 160/160) across all four convex nulls. Second, the narrower cones show residual local-fit and discrete-grid $>5\sigma$ tails on in-cone nulls ($17.5\%$ for $\Kraddict$ on Ctrl-A; $5.0$--$12.5\%$ for $\Kelldict$ on Ctrl-A/B; $2.5$--$7.5\%$ with median $Z=0.0$ for $\Ksymdict$ on Ctrl-A/B/SymBM, alongside $0.0\%$ in a 24-trial clean-room Ctrl-SymBM test and $5.0\%$ with median $Z=0.0$ under full correlated covariance). Third, centrosymmetric cones also reject asymmetric shadowless nulls (Ctrl-BM: $90.0\%$ at median $Z=22.7$ under $\Ksymdict$), while both synthetic rings (Pos-D and Pos-GRM) escape $\KstardictTen$ at $0.0\%$ on sparse 2017 coverage via the bow-tie degeneracy.
+
+\section{Multi-Target Event Horizon Telescope Audit}\label{sec:eht-audit}
+
+\subsection{Broadband continuum-certified rational Farkas witnesses for \texorpdfstring{$\Krad$}{K\_rad}}\label{subsec:farkas-audit}
+
+Table~\ref{tab:farkas} lists the broadband ($\pm 0.35\,\mathrm{G}\lambda$ boundary-excluded) interval-certified rational Farkas witnesses for $\Krad(\widehat{\mathcal{U}};\bzero)$ on the six flagship M87* tracks: all four 2017 high-band days plus 2018 Day~111 b3 in HOPS and CASA (bands b1 and b4 from 2018 Day~111 HOPS join in \S\ref{subsec:global-lb} to form the eight-track closure set). The rightmost column gives the 4/4 detection-conditioned low-to-high held-out splits.
+
+\begin{table}[t!]
+\centering
+\caption{Broadband ($\pm 0.35\,\mathrm{G}\lambda$ boundary-excluded) proved interval-certified rational ($\mathbb{Q}$) Farkas witnesses for $\Krad(\widehat{\mathcal{U}};\bzero)$ on the six primary flagship M87* tracks (scan-center surrogate, $V(\bzero)\le 1.50\,\mathrm{Jy}$; support counts give nonzero baselines (`bl'), and (`match') gives surviving high-band support baselines; bracketed interval values give the off-grid diagnostic at $R=275.5\,\mu\text{as}$).}
+\label{tab:farkas}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\shortstack[l]{M87* track\\($[u_1,u_2]$, $\mathrm{G}\lambda$)} & $C_{\cos}$ & \shortstack[r]{Support\\(pos.\ / neg.\ lobe)} & \shortstack[r]{Int.\ LB $[0,\infty)$\\{}[$275.5\,\mu\text{as}$]} & \shortstack[r]{$Z_{\mathrm{box}}$\\{}[$Z_{\mathrm{nom}}$]} & \shortstack[r]{lo$\to$hi $Z_{\mathrm{OOS}}$\\{}[$Z_{\mathrm{nom}}$] (match)} \\
+\midrule
+17 095 hi ([3.0, 6.67]) & 97.5\% & 10 bl (1.25--1.43, 7.05 / 3.39--6.32) & $+1.006$ [$+4.62$] & $16.97\sigma$ [$30.49\sigma$] & $+13.36\sigma$ [$+24.32\sigma$] (8/8) \\
+17 096 hi ([3.0, 6.67]) & 97.3\% & 7 bl (1.29 / 3.41--6.31) & $+1.088$ [$+5.18$] & $9.32\sigma$ [$20.68\sigma$] & $+10.13\sigma$ [$+21.21\sigma$] (8/8) \\
+17 100 hi ([3.0, 7.03]) & 98.0\% & 7 bl (1.25--1.48 / 3.41--6.54) & $+0.427$ [$+2.33$] & $11.14\sigma$ [$20.34\sigma$] & $+10.32\sigma$ [$+19.30\sigma$] (9/9) \\
+17 101 hi ([3.4, 6.89]) & 99.1\% & 7 bl (1.48, 2.91 / 3.94--6.45) & $+0.810$ [$+2.98$] & $8.85\sigma$ [$18.68\sigma$] & $+8.42\sigma$ [$+17.22\sigma$] (5/5) \\
+18 b3 HOPS ([3.4, 7.54]) & 97.0\% & 7 bl (1.42 / 3.93--7.13) & $+0.824$ [$+3.91$] & $13.56\sigma$ [$24.44\sigma$] & (4-band 2018 HOPS) \\
+18 b3 CASA ([2.8, 6.93]) & 97.6\% & 5 bl (1.42 / 3.30--6.36) & $+0.536$ [$+3.00$] & $11.88\sigma$ [$20.17\sigma$] & (4-band 2018 CASA) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On three synthetic controls (20 trials each, $\pm 5\%$ station gains), the same rational-witness code gives 0/20 ($0.0\%$, $\max Z = 0.00$) for Ctrl-A (circular disk plus extended jet), 19/20 ($95.0\%$, median $Z = 20.73$) for Ctrl-B (elliptical disk $q\sim[0.45,0.80]$), and 5/20 ($25.0\%$ box; 14/20 $= 70.0\%$ nominal, median $Z = 3.22$) for Ctrl-BM (asymmetric pentagon). Across all six flagship witnesses, the dual pairing satisfies the proved interval lower bound
+\[
+\inf_{R \ge 0}\Big(y_0 + \sum_{k=1}^M y_k\,h(2\pi u_k R)\Big) \ge L_{\mathrm{iv}} \in [+0.427,\, +1.088],
+\]
+with off-grid values $+2.328$ to $+5.184$ at $R=275.5\,\mu\text{as}$. Exact $\mathbb{Q}$-arithmetic confirms positive gain-box and nominal gaps on all 14 cases, including the 4 high-band transfers. Consistent with the controls, $\Krad$ witnesses test radial symmetry and isotropy rather than solely a central hole.
+
+\subsection{Exact global centrosymmetric lower bounds and the asymmetric observability barrier}\label{subsec:global-lb}
+
+Any centrosymmetric sky brightness $I(\bx_0+\by) = I(\bx_0-\by)$ (including arbitrary centrosymmetric extended jets, with no asymmetric jet, dictionary cutoff, or optimizer) has purely real noiseless visibilities, so its noiseless closure phases lie in $\{0,\pi\}$. This yields two exact global lower bounds:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Under diagonal weighting, let $\wrap(\theta)\in(-\pi,\pi]$ be the principal angle modulo $2\pi$. Then every centrosymmetric distribution satisfies the closed-form bound
+\begin{equation}\label{eq:global-lb-diag}
+\inf_{I(\bx)=I(-\bx)} \chi^2_{\mathrm{CP}}(I) \ge \chi^{2,\mathrm{LB,diag}}_{\mathrm{CP,sym}} := \sum_{t=1}^{N_{\mathrm{CP}}} \left(\frac{\min\big(|\wrap(\psi_t)|,\;|\wrap(\psi_t-\pi)|\big)}{\sigma_{\psi,t}}\right)^2.
+\end{equation}
+\item Under full non-diagonal closure covariance $\bSigma_{\mathrm{CP}} = \bB_{\mathrm{CP}}\bD_\phi\bB_{\mathrm{CP}}^\top + \sigma_{\mathrm{sys,CP}}^2\bI$ (directly addressing the correlated closure-likelihood critique of Lockhart and Gralla~\cite{LockhartGralla2022}, where $\bB_{\mathrm{CP}}$ is the triangle-to-baseline incidence matrix and $\bD_\phi$ is the diagonal matrix of baseline phase variances), scans decouple into independent blocks of size $k_s \le 13$ (reflecting $N_s\le 7$ stations with flagged baselines, so $2^{k_s}\le 8{,}192$), allowing exact exhaustive enumeration over all $\{0,\pi\}^{k_s}$ sign patterns per scan to obtain the exact deterministic correlated global lower bound $\chi^{2,\mathrm{LB,cov}}_{\mathrm{CP,sym}}$.
+\end{itemize}
+Because \eqref{eq:global-lb-diag} and $\chi^{2,\mathrm{LB,cov}}_{\mathrm{CP,sym}}$ use only centrosymmetry ($I(\bx_0+\by)=I(\bx_0-\by)\implies\psi_t\in\{0,\pi\}$), they bound every centrosymmetric sky distribution (symmetric rings and symmetric cores alike) through closure-phase asymmetry rather than through the $-0.2172$ depth floor of Theorem~\ref{thm:2A}(2). The Brunn--Minkowski depth bound acts instead through visibility amplitudes and log closure amplitudes, as seen in the excess residual of $\Ksymdict(\bzero)$ above $\chi^{2,\mathrm{LB}}_{\mathrm{CP,sym}}$ and in Table~\ref{tab:farkas}. Comparing a CP-only lower bound against a full CP+logCA crescent score is strictly conservative.
+
+We benchmark these exact global lower bounds and our bounded-dictionary fits against a strictly nonnegative physical elliptical $m=4$ crescent-plus-extended-jet comparator (14 free parameters) enforcing $\sum_{m=1}^4 |a_m| \le 0.95$ (guaranteeing azimuthal ring density at least $0.05 > 0$ everywhere; verified across all 14 fits with $\min_\phi \text{density} = 0.185$--$0.547$) and post-convolution central brightness ratio $I(\bzero)/I_{\max} = 0.000$--$0.266$ after Gaussian blurring and extended-jet addition. Tables~\ref{tab:flagship-diag} and~\ref{tab:cov} report the full diagonal and correlated comparisons across all eight flagship M87* tracks (visualized in Figure~\ref{fig:eht-array}(a)).
+
+\begin{table}[t!]
+\centering
+\caption{Exact global centrosymmetric CP lower bounds, strictly nonnegative elliptical $m=4$ crescent comparator (nominal $3^\circ, 5\%$ diag.), and monotone systematic-floor sweeps $(2^\circ,3\%)\to(3^\circ,5\%)\to(5^\circ,8\%)\to(8^\circ,15\%)$ on all eight flagship M87* tracks (17~095--17~101 are high-band HOPS; 18~b1--b4 are Day~111).}
+\label{tab:flagship-diag}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\shortstack[l]{M87* track\\($\nu, N_{\mathrm{CP}}$)} & \shortstack[r]{Global $\chi^{2,\mathrm{LB}}_{\mathrm{CP,sym}}$ d/c\\(3$^\circ$,5\%) [diag 8$^\circ$,15\%]} & \shortstack[r]{Ring $\chi^2$\\($\chi^2_\nu, I_0/I_{\max}$)} & \shortstack[r]{$\Ksymdict$ sweep\\($2^\circ\to 3^\circ\to 5^\circ\to 8^\circ$)} & \shortstack[r]{$\Delta\chi^2$\\sym$-$ring} & \shortstack[r]{$\KstardictTen$ sweep\\($2^\circ\to 3^\circ\to 5^\circ\to 8^\circ$)} \\
+\midrule
+17 095 (144,81) & \textbf{5974 / 5470} [1914] & 540.8 (3.76,.099) & 9226$\to$6257$\to$3633$\to$2123 & \textbf{+5,717} & 206$\to$183$\to$159$\to$113 \\
+17 096 (254,139) & \textbf{10010 / 8496} [3657] & 804.5 (3.17,.000) & 14184$\to$10782$\to$6913$\to$4347 & \textbf{+9,977} & 478$\to$459$\to$426$\to$371 \\
+17 100 (97,52) & \textbf{3399 / 2971} [1384] & 486.5 (5.02,.000) & 5264$\to$4281$\to$2996$\to$1979 & \textbf{+3,794} & 236$\to$225$\to$205$\to$156 \\
+17 101 (200,108) & \textbf{10388 / 9174} [3533] & 1426.2 (7.13,.003) & 16462$\to$11668$\to$7405$\to$4498 & \textbf{+10,242} & 738$\to$665$\to$590$\to$474 \\
+18 b1H (133,78) & \textbf{7608 / 8110} [2587] & 189.8 (1.43,.132) & 13417$\to$8402$\to$4994$\to$2817 & \textbf{+8,212} & 177$\to$162$\to$133$\to$83 \\
+18 b3H (252,139) & \textbf{6514 / 7155} [2675] & 1019.1 (4.04,.266) & 12498$\to$9512$\to$7037$\to$4883 & \textbf{+8,493} & 837$\to$810$\to$755$\to$604 \\
+18 b3C (179,99) & \textbf{5428 / 5631} [2095] & 742.8 (4.15,.243) & 10581$\to$7911$\to$5566$\to$3668 & \textbf{+7,168} & 420$\to$403$\to$369$\to$283 \\
+18 b4H (276,151) & \textbf{6240 / 7145} [2699] & 744.6 (2.70,.227) & 12032$\to$9367$\to$7168$\to$5082 & \textbf{+8,622} & 592$\to$551$\to$510$\to$419 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize\emph{Note:} Exact two-decimal global bounds range $3{,}399.36$--$10{,}387.77$ (diag) and $2{,}970.75$--$9{,}174.25$ (cov) at $(3^\circ,5\%)$; nominal $(3^\circ,5\%)$ $Z$-scores span $53.0$--$86.4\sigma$ for $\Ksymdict(\bzero)$ versus $1.7$--$16.1\sigma$ for $\KstardictTen(\bzero)$. All $\Delta\chi^2$ differences and $\chi^2_\nu$ ratios are computed from unrounded $\chi^2$ values prior to display rounding.}
+\end{table}
+
+\begin{table}[t!]
+\centering
+\caption{Full non-diagonal correlated closure covariance audit ($\bSigma_{\mathrm{CP}},\bSigma_{\mathrm{CA}}$; peak off-diagonal correlations $|r|=0.73$--$0.95$) alongside the exact exhaustive $2^{k_s}$ per-scan correlated global centrosymmetric CP lower bound.}
+\label{tab:cov}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\shortstack[l]{M87* track\\($\nu$, sys.\ floor)} & \shortstack[r]{Max $|r|$\\(CP, CA)} & \shortstack[r]{Global\\$\chi^{2,\mathrm{LB,cov}}_{\mathrm{CP,sym}}$} & \shortstack[r]{Correl.\ $\Ksymdict$\\$\chi^2_{\mathrm{cov}}$ ($Z$)} & \shortstack[r]{Correl.\ ring\\$\chi^2_{\mathrm{cov}}$ ($I_0/I_{\max}$)} & \shortstack[r]{Correl.\ $\Delta\chi^2_{\mathrm{cov}}$\\(sym$-$ring)} & \shortstack[r]{Correl.\ $\KstardictTen$\\$\chi^2_{\mathrm{cov}}$ ($Z$)} \\
+\midrule
+2017 101 hi (200; $3^\circ, 5\%$) & 0.87, 0.88 & \textbf{9,174.25} & 11,165.7 ($84.7\sigma$) & 1,389.6 (.003) & \textbf{+9,776.1} & 978.2 ($21.0\sigma$) \\
+2017 101 hi (200; $8^\circ, 15\%$) & 0.73, 0.73 & \textbf{3,003.46} & 5,712.4 ($61.7\sigma$) & 808.9 (.0004) & \textbf{+4,903.5} & 571.7 ($12.6\sigma$) \\
+2018 111 b3 HOPS (252; $3^\circ, 5\%$) & 0.91, 0.95 & \textbf{7,155.25} & 13,154.5 ($92.2\sigma$) & 1,370.8 (.247) & \textbf{+11,783.7} & 1,200.6 ($23.0\sigma$) \\
+2018 111 b3 HOPS (252; $8^\circ, 15\%$) & 0.77, 0.80 & \textbf{2,678.87} & 4,888.9 ($56.8\sigma$) & 821.9 (.257) & \textbf{+4,067.0} & 810.3 ($16.1\sigma$) \\
+2018 111 b3 CASA (179; $3^\circ, 5\%$) & 0.94, 0.95 & \textbf{5,631.31} & 7,790.4 ($71.5\sigma$) & 886.9 (.008) & \textbf{+6,903.5} & 431.5 ($9.7\sigma$) \\
+2018 111 b3 CASA (179; $8^\circ, 15\%$) & 0.82, 0.79 & \textbf{2,024.41} & 3,603.4 ($48.9\sigma$) & 539.3 (.020) & \textbf{+3,064.1} & 284.2 ($4.8\sigma$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  scale=1.0
+]
+\definecolor{colSymLB}{RGB}{14,112,62}
+\definecolor{colSymDict}{RGB}{24,78,142}
+\definecolor{colRing}{RGB}{175,112,14}
+\definecolor{colStar}{RGB}{165,36,42}
+\definecolor{colSpace}{RGB}{118,42,131}
+
+\begin{scope}[yshift=5.95cm]
+  \node[anchor=west, font=\scriptsize\bfseries] at (0, 4.40)
+    {(a) Flagship M87* tracks (Table~\ref{tab:flagship-diag}, $3^\circ, 5\%$): global symmetric LB vs.\ bow-tie};
+  \draw[line width=0.65pt, black!85] (0,0) rectangle (12.2,4.15);
+  \draw[black!10, line width=0.4pt] (0,0.086) -- (12.2,0.086);
+  \draw[black!75, line width=0.5pt] (0,0.086) -- (-0.10,0.086);
+  \node[anchor=east, font=\scriptsize] at (-0.13,0.086) {$10^2$};
+  \draw[black!10, line width=0.4pt] (0,0.911) -- (12.2,0.911);
+  \draw[black!75, line width=0.5pt] (0,0.911) -- (-0.10,0.911);
+  \node[anchor=east, font=\scriptsize] at (-0.13,0.911) {$3{\times}10^2$};
+  \draw[black!10, line width=0.4pt] (0,1.816) -- (12.2,1.816);
+  \draw[black!75, line width=0.5pt] (0,1.816) -- (-0.10,1.816);
+  \node[anchor=east, font=\scriptsize] at (-0.13,1.816) {$10^3$};
+  \draw[black!10, line width=0.4pt] (0,2.641) -- (12.2,2.641);
+  \draw[black!75, line width=0.5pt] (0,2.641) -- (-0.10,2.641);
+  \node[anchor=east, font=\scriptsize] at (-0.13,2.641) {$3{\times}10^3$};
+  \draw[black!10, line width=0.4pt] (0,3.545) -- (12.2,3.545);
+  \draw[black!75, line width=0.5pt] (0,3.545) -- (-0.10,3.545);
+  \node[anchor=east, font=\scriptsize] at (-0.13,3.545) {$10^4$};
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-1.22, 2.08) {Closure $\chi^2$ (log scale)};
+  \draw[black!10, line width=0.4pt] (0.800,0) -- (0.800,4.15);
+  \node[anchor=north, font=\scriptsize] at (0.800,-0.08) {17 095};
+  \draw[black!10, line width=0.4pt] (2.310,0) -- (2.310,4.15);
+  \node[anchor=north, font=\scriptsize] at (2.310,-0.08) {17 096};
+  \draw[black!10, line width=0.4pt] (3.820,0) -- (3.820,4.15);
+  \node[anchor=north, font=\scriptsize] at (3.820,-0.08) {17 100};
+  \draw[black!10, line width=0.4pt] (5.330,0) -- (5.330,4.15);
+  \node[anchor=north, font=\scriptsize] at (5.330,-0.08) {17 101};
+  \draw[black!10, line width=0.4pt] (6.840,0) -- (6.840,4.15);
+  \node[anchor=north, font=\scriptsize] at (6.840,-0.08) {18 b1H};
+  \draw[black!10, line width=0.4pt] (8.350,0) -- (8.350,4.15);
+  \node[anchor=north, font=\scriptsize] at (8.350,-0.08) {18 b3H};
+  \draw[black!10, line width=0.4pt] (9.860,0) -- (9.860,4.15);
+  \node[anchor=north, font=\scriptsize] at (9.860,-0.08) {18 b3C};
+  \draw[black!10, line width=0.4pt] (11.370,0) -- (11.370,4.15);
+  \node[anchor=north, font=\scriptsize] at (11.370,-0.08) {18 b4H};
+  \draw[colSymDict, line width=1.00pt, densely dashed] (0.800,3.193) -- (2.310,3.601) -- (3.820,2.908) -- (5.330,3.661) -- (6.840,3.414) -- (8.350,3.507) -- (9.860,3.369) -- (11.370,3.496);
+  \draw[colSymLB, line width=1.25pt] (0.800,3.158) -- (2.310,3.546) -- (3.820,2.734) -- (5.330,3.573) -- (6.840,3.340) -- (8.350,3.223) -- (9.860,3.086) -- (11.370,3.191);
+  \draw[colRing, line width=1.15pt] (0.800,1.354) -- (2.310,1.652) -- (3.820,1.275) -- (5.330,2.082) -- (6.840,0.568) -- (8.350,1.830) -- (9.860,1.592) -- (11.370,1.594);
+  \draw[colStar, line width=1.05pt, dash dot] (0.800,0.539) -- (2.310,1.231) -- (3.820,0.695) -- (5.330,1.509) -- (6.840,0.450) -- (8.350,1.657) -- (9.860,1.134) -- (11.370,1.368);
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (0.800,3.193) {};
+  \fill[colSymLB] (0.800,3.158) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (0.800,1.354) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (0.800,0.539) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (2.310,3.601) {};
+  \fill[colSymLB] (2.310,3.546) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (2.310,1.652) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (2.310,1.231) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (3.820,2.908) {};
+  \fill[colSymLB] (3.820,2.734) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (3.820,1.275) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (3.820,0.695) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (5.330,3.661) {};
+  \fill[colSymLB] (5.330,3.573) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (5.330,2.082) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (5.330,1.509) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (6.840,3.414) {};
+  \fill[colSymLB] (6.840,3.340) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (6.840,0.568) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (6.840,0.450) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (8.350,3.507) {};
+  \fill[colSymLB] (8.350,3.223) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (8.350,1.830) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (8.350,1.657) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (9.860,3.369) {};
+  \fill[colSymLB] (9.860,3.086) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (9.860,1.592) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (9.860,1.134) {};
+  \node[rectangle, fill=colSymDict, minimum size=4.6pt, inner sep=0pt] at (11.370,3.496) {};
+  \fill[colSymLB] (11.370,3.191) circle (2.7pt);
+  \node[diamond, fill=colRing, inner sep=1.9pt] at (11.370,1.594) {};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.6pt] at (11.370,1.368) {};
+  \node[anchor=center, font=\scriptsize\bfseries, text=colSymLB!90!black, fill=white, inner sep=1.5pt]
+    at (6.1, 2.38) {Global centrosymmetric gap: $+2{,}913$ to $+9{,}206$ above ring};
+
+  \node[rectangle, fill=colSymDict, minimum size=4.4pt, inner sep=0pt] at (0.20, -0.62) {};
+  \node[anchor=west, font=\scriptsize] at (0.40, -0.62) {$\mathcal{K}_{\mathrm{sym\text{-}BM}}^{\mathrm{dict}}$};
+  \fill[colSymLB] (2.15, -0.62) circle (2.5pt);
+  \node[anchor=west, font=\scriptsize] at (2.35, -0.62) {Global CP LB (all sym.)};
+  \node[diamond, fill=colRing, inner sep=1.8pt] at (6.15, -0.62) {};
+  \node[anchor=west, font=\scriptsize] at (6.35, -0.62) {Nonneg.\ ring};
+  \node[regular polygon, regular polygon sides=3, fill=colStar, inner sep=1.5pt] at (8.75, -0.62) {};
+  \node[anchor=west, font=\scriptsize] at (8.98, -0.62) {Asym.\ $\mathcal{K}_{\mathrm{star}}^{\mathrm{dict}}$ ($<$ ring)};
+\end{scope}
+
+\begin{scope}[yshift=0cm]
+  \node[anchor=west, font=\scriptsize\bfseries] at (0, 4.46)
+    {(b) 230\,GHz M87* array design (Table~\ref{tab:array}): closing $[4.0, 6.5]\,\mathrm{G}\lambda$ breaks bow-ties};
+  \draw[line width=0.65pt, black!85] (0,0) rectangle (12.2,4.25);
+  \draw[black!10, line width=0.4pt] (0.000,0) -- (0.000,4.25);
+  \draw[black!75, line width=0.5pt] (0.000,0) -- (0.000,-0.10);
+  \node[anchor=north, font=\scriptsize] at (0.000,-0.12) {$10^\circ$};
+  \draw[black!10, line width=0.4pt] (1.694,0) -- (1.694,4.25);
+  \draw[black!75, line width=0.5pt] (1.694,0) -- (1.694,-0.10);
+  \node[anchor=north, font=\scriptsize] at (1.694,-0.12) {$15^\circ$};
+  \draw[black!10, line width=0.4pt] (3.389,0) -- (3.389,4.25);
+  \draw[black!75, line width=0.5pt] (3.389,0) -- (3.389,-0.10);
+  \node[anchor=north, font=\scriptsize] at (3.389,-0.12) {$20^\circ$};
+  \draw[black!10, line width=0.4pt] (5.083,0) -- (5.083,4.25);
+  \draw[black!75, line width=0.5pt] (5.083,0) -- (5.083,-0.10);
+  \node[anchor=north, font=\scriptsize] at (5.083,-0.12) {$25^\circ$};
+  \draw[black!10, line width=0.4pt] (6.778,0) -- (6.778,4.25);
+  \draw[black!75, line width=0.5pt] (6.778,0) -- (6.778,-0.10);
+  \node[anchor=north, font=\scriptsize] at (6.778,-0.12) {$30^\circ$};
+  \draw[black!10, line width=0.4pt] (8.472,0) -- (8.472,4.25);
+  \draw[black!75, line width=0.5pt] (8.472,0) -- (8.472,-0.10);
+  \node[anchor=north, font=\scriptsize] at (8.472,-0.12) {$35^\circ$};
+  \draw[black!10, line width=0.4pt] (10.167,0) -- (10.167,4.25);
+  \draw[black!75, line width=0.5pt] (10.167,0) -- (10.167,-0.10);
+  \node[anchor=north, font=\scriptsize] at (10.167,-0.12) {$40^\circ$};
+  \draw[black!10, line width=0.4pt] (11.861,0) -- (11.861,4.25);
+  \draw[black!75, line width=0.5pt] (11.861,0) -- (11.861,-0.10);
+  \node[anchor=north, font=\scriptsize] at (11.861,-0.12) {$45^\circ$};
+  \draw[black!10, line width=0.4pt] (0,0.536) -- (12.2,0.536);
+  \draw[black!75, line width=0.5pt] (0,0.536) -- (-0.10,0.536);
+  \node[anchor=east, font=\scriptsize] at (-0.13,0.536) {$10^0$};
+  \draw[black!10, line width=0.4pt] (0,1.362) -- (12.2,1.362);
+  \draw[black!75, line width=0.5pt] (0,1.362) -- (-0.10,1.362);
+  \node[anchor=east, font=\scriptsize] at (-0.13,1.362) {$10^1$};
+  \draw[black!10, line width=0.4pt] (0,2.187) -- (12.2,2.187);
+  \draw[black!75, line width=0.5pt] (0,2.187) -- (-0.10,2.187);
+  \node[anchor=east, font=\scriptsize] at (-0.13,2.187) {$10^2$};
+  \draw[black!10, line width=0.4pt] (0,3.012) -- (12.2,3.012);
+  \draw[black!75, line width=0.5pt] (0,3.012) -- (-0.10,3.012);
+  \node[anchor=east, font=\scriptsize] at (-0.13,3.012) {$10^3$};
+  \draw[black!10, line width=0.4pt] (0,3.837) -- (12.2,3.837);
+  \draw[black!75, line width=0.5pt] (0,3.837) -- (-0.10,3.837);
+  \node[anchor=east, font=\scriptsize] at (-0.13,3.837) {$10^4$};
+  \node[anchor=north, font=\scriptsize] at (6.1, -0.46) {Max second-lobe azimuthal gap $\Delta\alpha_{\max}$ in $[4.0, 6.5]\,\mathrm{G}\lambda$ (smaller = denser azimuthal coverage)};
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-1.22, 2.12) {Bow-tie score $J_{\mathcal{K}_{\mathrm{star}}^{\mathrm{dict},18\times 8}}$ (log)};
+  \draw[colSpace, line width=1.0pt, dashed, ->] (7.509,2.951) -- (2.417,3.385);
+  \node[anchor=north, font=\scriptsize\bfseries, text=colSpace, fill=white, inner sep=1pt] at (5.05,2.78) {$4.81\times$ Low- vs.\ High-MEO};
+  \fill[colStar] (11.285,0.208) circle (3.0pt);
+  \node[anchor=east, font=\scriptsize, text=colStar!90!black, fill=white, inner sep=1pt] at (11.085,0.308) {EHT 2017 (0.4)};
+  \node[rectangle, fill=colSymDict, minimum size=5.4pt, inner sep=0pt] at (7.659,2.413) {};
+  \node[anchor=west, font=\scriptsize, text=colSymDict!90!black, fill=white, inner sep=1pt] at (7.859,2.313) {EHT 2018 (187.8)};
+  \node[rectangle, fill=colSymDict, minimum size=5.4pt, inner sep=0pt] at (7.659,3.330) {};
+  \node[anchor=west, font=\scriptsize, text=colSymDict!90!black, fill=white, inner sep=1pt] at (7.859,3.470) {2018+LAP (2,428)};
+  \node[rectangle, fill=colSymLB, minimum size=5.4pt, inner sep=0pt] at (1.322,3.976) {};
+  \node[anchor=west, font=\scriptsize, text=colSymLB!90!black, fill=white, inner sep=1pt] at (1.542,3.956) {ngEHT Quartet (14,717)};
+  \node[diamond, fill=colSpace, inner sep=2.2pt] at (7.659,2.881) {};
+  \node[anchor=west, font=\scriptsize, text=colSpace!90!black, fill=white, inner sep=1pt] at (7.859,2.881) {BHEX High-MEO (694.5)};
+  \node[diamond, fill=colSpace, inner sep=2.2pt] at (2.237,3.445) {};
+  \node[anchor=north, font=\scriptsize, text=colSpace!90!black, fill=white, inner sep=1pt] at (1.737,3.095) {Low-MEO $75^\circ$ (3,342)};
+  \node[diamond, fill=colSpace, inner sep=2.2pt] at (4.473,3.400) {};
+  \draw[colSpace!75, line width=0.55pt] (4.57,3.46) -- (5.42,3.88);
+  \node[anchor=west, font=\scriptsize, text=colSpace!90!black, fill=white, inner sep=1pt] at (5.45,3.88) {Low-MEO $60^\circ$ (2,950)};
+
+  \fill[white, opacity=0.95] (0.22, 0.18) rectangle (5.65, 1.82);
+  \draw[black!40, line width=0.45pt] (0.22, 0.18) rectangle (5.65, 1.82);
+  \fill[colStar] (0.52, 1.56) circle (2.8pt);
+  \node[anchor=west, font=\scriptsize] at (0.78, 1.56) {EHT 2017 baseline (6 sites)};
+  \node[rectangle, fill=colSymDict, minimum size=4.8pt, inner sep=0pt] at (0.52, 1.18) {};
+  \node[anchor=west, font=\scriptsize] at (0.78, 1.18) {EHT 2018 / +LAP ground arrays};
+  \node[rectangle, fill=colSymLB, minimum size=4.8pt, inner sep=0pt] at (0.52, 0.80) {};
+  \node[anchor=west, font=\scriptsize] at (0.78, 0.80) {ngEHT Quartet (ground)};
+  \node[diamond, fill=colSpace, inner sep=2.0pt] at (0.52, 0.42) {};
+  \node[anchor=west, font=\scriptsize] at (0.78, 0.42) {Space-VLBI (EHT 2018 + BHEX)};
+\end{scope}
+\end{tikzpicture}
+
+\caption{Quantitative empirical EHT separation and future array design. \textbf{(a)}~On all eight flagship M87* tracks (Table~\ref{tab:flagship-diag}, nominal $3^\circ, 5\%$), the exact deterministic global closure-phase lower bound over the entire infinite-dimensional centrosymmetric class ($3{,}399$--$10{,}388$) and $\Ksymdict(\bzero)$ ($4{,}281$--$11{,}668$) stand an order of magnitude above the strictly nonnegative physical crescent comparator ($190$--$1{,}426$), whereas the asymmetric star dictionary $\KstardictTen$ fits below the crescent on every track. \textbf{(b)}~Simulated 230\,GHz M87* array design (Table~\ref{tab:array}): reducing the maximum second-lobe azimuthal gap $\Delta\alpha_{\max}$ in $[4.0,6.5]\,\mathrm{G}\lambda$ breaks the bounded-dictionary bow-tie barrier, raising $J_{\KstardictEight}$ by $4.81\times$ from High-MEO to Low-MEO BHEX ($75^\circ$) and to $14{,}717$ with the ground ngEHT quartet.}
+\label{fig:eht-array}
+\end{figure}
+
+Tables~\ref{tab:flagship-diag} and~\ref{tab:cov} cleanly separate what 2017/2018 EHT closures establish from what they cannot establish:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Objective-level global lower bound against the full centrosymmetric class:} Across all 8/8 flagship M87* tracks, even the exact deterministic CP-only lower bound over the entire infinite-dimensional centrosymmetric class $I(\bx_0+\by)=I(\bx_0-\by)$ (without an asymmetric extended jet: $3{,}399.36$ to $10{,}387.77$ diagonal; $2{,}970.75$ to $9{,}174.25$ correlated at $(3^\circ,5\%)$, and $1{,}148.32$ to $3{,}085.76$ correlated at $(8^\circ,15\%)$) exceeds every strictly nonnegative physical crescent score ($189.8$ to $1{,}426.2$ diagonal; $539.3$ to $1{,}389.6$ correlated) by $+2{,}913$ to $+9{,}206$ (diagonal) and $+1{,}485$ to $+7{,}785$ (correlated; spanning the three correlated tracks in Table~\ref{tab:cov} across both systematic floors, from $2{,}024.41 - 539.3 = +1{,}485.1$ on 2018 Day~111 b3 CASA at $(8^\circ,15\%)$ up to $9{,}174.25 - 1{,}389.6 = +7{,}784.7$ on 2017 Day~101 hi at $(3^\circ,5\%)$). Although noisy closure phases need not equal $0$ or $\pi$ under exact symmetry (so this lower bound yields an objective-level comparison rather than a calibrated $p$-value alone), it eliminates every local-minimum and finite-dictionary loophole across the full centrosymmetric hierarchy $\Krad,\Kell\subsetneq\KsymBM$. An independent clean-room implementation using a separate polygon dictionary and floor grid $(2^\circ,3\%)\to(4^\circ,5\%)\to(6^\circ,10\%)\to(8^\circ,15\%)$ confirmed monotone $\Ksymdict$ sweeps of $23{,}846.7\to 12{,}026.9\to 7{,}652.4\to 4{,}344.7$ on 2017 Day~101 and $15{,}879.0\to 9{,}822.5\to 7{,}031.0\to 5{,}305.6$ on 2018 b3 HOPS.
+\item \emph{Empirical confirmation of the asymmetric bow-tie observability barrier:} Conversely, every bounded dictionary admitting asymmetric shadowless structure fits below the 14-parameter physical crescent comparator on 2017/2018 tracks: $\KstardictTen(\bzero)$ achieves lower closure $\chi^2$ on all 8/8 tracks in Table~\ref{tab:flagship-diag} and all 6/6 rows in Table~\ref{tab:cov}, and the clean-room bounded-aspect peak-anchored asymmetric polygon dictionary $\KBMpoly(\bzero)$ (100 polygons, $R\le 60\,\mu\text{as}$, $(3^\circ,5\%)$) yields $\chi^2 = 423.5$ (17~095 hi), $626.0$ (17~096 hi), $404.9$ (17~100 hi), $1{,}022.1$ (17~101 hi), $963.3$ (18~b3 HOPS), and $632.9$ (18~b3 CASA), below the ring comparator on all 6/6 Table~\ref{tab:farkas} tracks. Together with Theorem~\ref{thm:2A}(1), Corollary~\ref{cor:1B3}, and Table~\ref{tab:controls}'s $0.0\%$ detection of Pos-D/Pos-GRM under $\KstardictTen$, this yields a sharp negative result. Current 2017/2018 EHT closures alone cannot exclude arbitrary asymmetric, non-convex star-shaped core-jets without extra symmetry, support, or parametric assumptions.
+\end{enumerate}
+
+\subsection{Pixel-center cavity flux-weight profile and parametric crescent check}\label{subsec:cavity-profile}
+
+To probe central emission without a ring template (complementing the parametric ring-width analysis of Lockhart and Gralla~\cite{LockhartGralla2022}), we construct a $19\times 19$ edge-aligned pixel-center closure profile spanning $[-42,+42]\,\mu\text{as}$ (grid spacing $4.667\,\mu\text{as}$, each pixel atom convolved with a $2.2\,\mu\text{as}$ Gaussian; analytic gradient verified to $2.99\times 10^{-8}$):
+\begin{equation}\label{eq:pixel-profile}
+I = f_{\mathrm{ext}} I_{\mathrm{ext}} + (1-f_{\mathrm{ext}})\Big[\beta\,I_{\mathrm{in,ctr}}(r_{\mathrm{ctr}}\le 18\,\mu\text{as}) + (1-\beta)\,I_{\mathrm{out,ctr}}(18 < r_{\mathrm{ctr}}\le 42\,\mu\text{as})\Big],
+\end{equation}
+where $f_{\mathrm{ext}}\in[0,1]$ is the flux fraction in a large-scale extended-jet component $I_{\mathrm{ext}}$, partitioning compact pixel centers into 45 interior centers ($r_{\mathrm{ctr}}\le 18\,\mu\text{as}$) and 208 exterior centers ($18 < r_{\mathrm{ctr}}\le 42\,\mu\text{as}$). Because each atom is convolved with a $2.2\,\mu\text{as}$ Gaussian, exterior centers near the boundary (nearest center at $18.667\,\mu\text{as}$, placing $35.8\%$ of its blurred flux inside $r\le 18\,\mu\text{as}$) spill flux across $r=18\,\mu\text{as}$; thus $\beta$ strictly denotes the pre-blur compact flux weight assigned to interior pixel centers rather than the post-blur aperture integral inside $18\,\mu\text{as}$. Likewise, because the partition radius $18\,\mu\text{as}$ sits immediately adjacent to M87*'s $\sim 21\,\mu\text{as}$ ring, unconstrained interior pixels near $r_{\mathrm{ctr}}\approx 17$--$18\,\mu\text{as}$ can absorb ring flux, explaining why $\chi^2(\beta)$ stays relatively flat up to $\beta\approx 0.5$--$0.6$ before climbing steeply. Because this profile depends on grid, field of view, and blur and evaluates multi-start local upper-bound fits at 11 discrete $\beta$ values, we report it as a dictionary-specific descriptive profile:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Unconstrained interior vs.\ exterior pixel centers (45 vs.\ 208):} On M87* 2017 Day~101 hi ($\nu=200$, $\chi^2_{\min}=652.7$ at $\beta=0.1$, $\chi^2_{\nu,\min}=3.26$), $\chi^2(\beta)$ for $\beta=0.0,\dots,1.0$ reads $656, 653, 656, 661, 683, 704, 733, 1{,}184, 1{,}644, 2{,}358, 4{,}119$ ($\Delta\chi^2/\chi^2_{\nu,\min}\ge 25$ at $\beta=0.70$). On M87* 2018 Day~111 b3 HOPS ($\nu=252$, $\chi^2_{\min}=827.8$ at $\beta=0.1$, $\chi^2_{\nu,\min}=3.29$), $\chi^2(\beta)$ reads $873, 828, 828, 829, 836, 842, 852, 1{,}045, 1{,}647, 2{,}541, 3{,}518$ (scaled jump $\ge 25$ at $\beta=0.70$). On M87* 2018 Day~111 b3 CASA ($\nu=179$, $\chi^2_{\min}=446.9$ at $\beta=0.5$, $\chi^2_{\nu,\min}=2.50$), $\chi^2(\beta)$ reads $581, 453, 451, 456, 447, 447, 583, 770, 1{,}282, 2{,}150, 3{,}391$ (scaled jump $\ge 25$ at $\beta=0.60$).
+\item \emph{Centrosymmetric interior core ($\Ksymdict(R\le 18\,\mu\text{as})$) vs.\ 208 exterior centers:} On 2017 Day~101, $\chi^2_{\min}=656.4$ ($\beta=0.1$), jumping to $823$ ($\beta=0.5$, $\Delta\chi^2/\chi^2_{\nu,\min}=50.8\ge 25$), $1{,}549$ ($\beta=0.6$), and $26{,}852$ ($\beta=1.0$). On 2018 b3 HOPS, $\chi^2_{\min}=822.5$ ($\beta=0.4$), jumping to $943$ ($\beta=0.5$, scaled ratio $36.9\ge 25$), $1{,}534$ ($\beta=0.6$), and $25{,}026$ ($\beta=1.0$). On 2018 b3 CASA, $\chi^2_{\min}=410.2$ ($\beta=0.2$), jumping to $487$ ($\beta=0.3$, scaled ratio $33.5\ge 25$), $673$ ($\beta=0.5$), and $19{,}893$ ($\beta=1.0$).
+\item \emph{Parametric crescent-plus-disk brightness check ($f_c := I(0)/I_{\mathrm{ring}}$):} Profiling a fixed-radius interior disk ($r\le 0.70 R$, where $R$ is the fitted ring radius) inside a parametric $m=3$ crescent ring (9 free parameters plus fixed $f_c$) gives overdispersion-scaled ($\Delta\chi^2/\chi^2_{\nu,\min}\ge 25$) grid-profile upper points $f_c\le 0.20$ (M87* 2017 Day~101 hi HOPS, $\chi^2_{\min}=1{,}321.7$, $\Delta\chi^2=+337.6$), $f_c\le 0.40$ (M87* 2018 Day~111 b3 HOPS, $\chi^2_{\min}=1{,}035.8$, $\Delta\chi^2=+164.4$), and $f_c\le 0.05$ (Sgr~A* 2017 Day~096 hi HOPS de-scattered, $\nu=312$, $\chi^2_{\min}=6{,}813.7$, $\Delta\chi^2=+622.3$).
+\end{enumerate}
+
+\subsection{Complete 52-dataset multi-target audit and parametric Stage-2 comparison}\label{subsec:52-audit}
+
+Table~\ref{tab:all52} accounts for all 52 public EHT tracks: 45 satisfy $M\ge 35$ while 7 sparse M87* 2018 Day~112 tracks ($M=16$--$32$) are omitted. On each retained track we run Stage-1 gain-free conic fits alongside a parametric Stage-2 comparison pitting blurred $m$-ring crescents ($m=1$: 5 parameters; $m=2$: 7; $m=3$: 9) against elliptical multi-spot non-ring templates (2-Spot: 9 parameters; 3-Spot: 15):
+
+\begin{table}[t!]
+\centering
+\caption{Complete accounting of all 52 public EHT datasets audited in \S\ref{subsec:52-audit} (45 tracks meeting $M\ge 35$; 7 sparse M87* 2018 Day~112 tracks omitted).}
+\label{tab:all52}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Target / epoch & Tot & Ret & Stage-1 $\Kraddict$/$\Kelldict$ $Z$ & Stage-2 parametric verdict \\
+\midrule
+M87* 2017 (4d lo/hi HOPS) & 8 & 8 & $60.3$--$118.9$ / $58.2$--$98.3\sigma$ & $m=1$ beats 2-Spot 8/8 ($\Delta\chi^2=+348$--$1{,}258$) \\
+M87* 2018 d111 (b1--b4 H/C) & 8 & 8 & $73.8$--$107.6$ / $71.9$--$94.5\sigma$ & $m=3$ beats 3-Spot 8/8 ($\Delta\chi^2=+102$--$367$) \\
+M87* 2018 d112 (b1--b4 H/C) & 8 & 1 & $15.8$ / $15.4\sigma$ (b4H, $\nu=13$) & 7 skipped ($M=16$--$32$); 1 sparse favors 2-Spot \\
+M87* 2018 d115 (b1--b4 H/C) & 8 & 8 & $34.7$--$56.2$ / $34.6$--$55.3\sigma$ & Weather-limited: 2/8 $m=1$, 6/8 2-Spot \\
+Sgr~A* 2017 (d096--97 lo/hi) & 8 & 8 & $60.0$--$94.4\sigma$ (de-sc.); $10.2$--$49.8\sigma$ & Variable: static 3-Spot beats $m=3$ \\
+3C~279 2017 (4d lo/hi)~\cite{Kim2020} & 8 & 8 & $106.3$--$294.2$ / $86.5$--$250.7\sigma$ & 2/3-Spot beats ring 8/8 (up to $+37{,}073$) \\
+Cen~A 2017 (d100 lo/hi)~\cite{Janssen2021} & 4 & 4 & $83.9$--$119.3$ / $76.7$--$95.3\sigma$ & 2-Spot beats $m=1$ 4/4; 3-Spot beats $m=3$ 3/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On all 8/8 M87* 2017 tracks, the 5-parameter $m=1$ crescent has lower $\chi^2$ than the 9-parameter 2-Spot template ($\Delta\chi^2 = +348$ to $+1{,}258$). On all 8/8 M87* 2018 Day~111 tracks (with GLT), the 9-parameter $m=3$ crescent beats the 15-parameter 3-Spot template across bands b1--b4 in both HOPS and CASA ($\Delta\chi^2 = +102$ to $+367$). Weather-limited 2018 Day~115 tracks (10--49 logCA) split between spot and ring fits, and the one retained Day~112 track (b4 HOPS, $M=39$, $\nu=13$) has too few closures to decide. For Sgr~A* 2017 (8/8 tracks), de-scattering with the Johnson et~al.~\cite{Johnson2018} kernel ($\theta_{\mathrm{maj}}=23.65\,\mu\text{as}$, $\theta_{\mathrm{min}}=12.05\,\mu\text{as}$, $\mathrm{PA}=81.9^\circ$ at 229\,GHz) leaves $\Kraddict$ and $\Kelldict$ strongly rejected on all 8 full tracks ($60.0$--$94.4\sigma$) and on all 8 independent 100-minute quiet windows ($10.2$--$49.8\sigma$). Because Sgr~A* varies on gravitational timescales $t_g\approx 21\,\mathrm{s}$, static 3-Spot templates fit full-track averages better than static $m=3$ rings, so Sgr~A* requires time-resolved modeling.
+
+On the non-ring AGN jet controls (3C~279 8/8~\cite{Kim2020} and Centaurus~A 4/4~\cite{Janssen2021}), Stage-1 shadowless cones reject both the multi-knot jet in 3C~279 and the double-rail jet in Centaurus~A. In Stage~2, 2-Spot/3-Spot beats $m=1$ on all 12/12 tracks, and 3-Spot beats $m=3$ on 11/12 tracks ($\Delta\chi^2 = +875$ to $+37{,}073$). An independent from-scratch implementation reproduced every numerical bound and dataset statistic reported above.
+
+\section{Simulated ngEHT and BHEX Bounded-Dictionary Array-Design Audit}\label{sec:array-design}
+
+By Corollary~\ref{cor:1B3}, filling an azimuthal gap cannot eliminate the unrestricted finite-sample closure ambiguity of unbounded-support $\Kstar$; accordingly, we evaluate bounded-dictionary comparisons across future ground (next-generation EHT, ngEHT~\cite{Doeleman2023}) and space-VLBI (Black Hole Explorer, BHEX~\cite{Johnson2024}) architectures. We simulate a 12-hour 230\,GHz observing track toward M87* ($\mathrm{Dec}=+12.391^\circ$, 24 simultaneous scans spanning $-2\,\mathrm{h}$ to $+10\,\mathrm{h}$ GMST, $15^\circ$ ground elevation cutoff, Earth occultation checked at $1.02\,R_\oplus$ for orbital nodes) across seven architectures: EHT 2017, EHT 2018 (adding GLT), La Palma (LAP), the ngEHT quartet (LAP, Haystack HAY, Owens Valley Radio Observatory OVRO, and Large Latin American Millimeter Array LLA), and three Keplerian BHEX orbits parameterized by semimajor axis $a$, inclination $i$, and eccentricity $e$. All seven configurations are evaluated on identical noiseless closures of a compact $0.65\,\mathrm{Jy}$ blurred crescent truth ($R_0=21\,\mu\text{as}$, $\sigma_{\mathrm{blur}}=4.2\,\mu\text{as}$, $a_1=0.45$, $\phi_1=1.2\,\mathrm{rad}$; zero extended jet, and omitting a thin $n=1$ photon subring by design) with baseline thermal noise $\sigma_{\mathrm{th}} = 0.005\,\mathrm{Jy}$ on ground--ground baselines and $0.010\,\mathrm{Jy}$ on space--ground baselines (reflecting compact space-antenna system equivalent flux density, SEFD), systematic closure floors $\sigma_{\mathrm{sys,CP}}=0.04\,\mathrm{rad}$ ($2.29^\circ$) and $\sigma_{\mathrm{sys,logCA}}=0.05$ ($5\%$), a uniform baseline detection cut ($\mathrm{SNR}\ge 3$), and closure-uncertainty filter $\sigma < 0.7$. Because the blurred crescent truth carries no sharp $n=1$ photon subring, the $\mathrm{SNR}\ge 3$ cut truncates the $26{,}562\,\mathrm{km}$ High-MEO orbit at $u_{\max}=12.6\,\mathrm{G}\lambda$ (below its $\sim 25\,\mathrm{G}\lambda$ geometric apogee). Within each scan, the spanning-tree closure selector prioritizes pure-ground edges; adding a station expands the independent closure space (spanning the prior ground closure subspace up to basis re-selection).
+
+For each array $\mathcal{U}$ and bounded null dictionary $\mathcal{M}\in\{\Kelldict, \KBMell, \KstardictEight, \text{2-Spot}, \text{3-Spot}\}$, we report the best of 5 multi-start L-BFGS-B local fitted closure scores
+\begin{equation}\label{eq:array-score}
+\begin{aligned}
+J_{\mathcal{M}}(\mathcal{U}) := \min_{\text{restarts},\;\bV\in\mathcal{M}} \Bigg[
+&\sum_{t=1}^{N_{\mathrm{CP}}} \left(\frac{\wrap\big(\psi_t(\bV)-\psi_t(\bV_{\mathrm{truth}})\big)}{\sigma_{\psi,t}}\right)^2 \\
+&+ \sum_{q=1}^{N_{\mathrm{logCA}}} \left(\frac{\ln A_q(\bV)-\ln A_q(\bV_{\mathrm{truth}})}{\sigma_{\ln A,q}}\right)^2
+\Bigg],
+\end{aligned}
+\end{equation}
+where $\KBMell$ uses a 120-atom bounded-aspect peak-anchored shifted-ellipse dictionary ($\bzero\in\interior(K)$) and $\KstardictEight$ uses a 144-atom compact pie-slice wedge dictionary ($18$ angles $\times$ $8$ radii in $[4,65]\,\mu\text{as}$, omitting an extended jet because the simulated truth is purely compact). Table~\ref{tab:array} and Figure~\ref{fig:eht-array}(b) summarize all seven architectures.
+
+\begin{table}[t!]
+\centering
+\caption{Simulated 230\,GHz M87* array-design audit ($0.65\,\mathrm{Jy}$ blurred crescent truth; systematic floor $0.04\,\mathrm{rad}, 5\%$; $\mathrm{SNR}\ge 3$).}
+\label{tab:array}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Array architecture (230\,GHz M87*) & \shortstack[r]{CP /\\logCA} & \shortstack[r]{$u_{\max}$\\($\mathrm{G}\lambda$)} & \shortstack[r]{$\Delta\alpha_{\max}$\\$[4.0,6.5]$} & $J_{\Kelldict}$ & $J_{\KBMell}$ & \textbf{$J_{\KstardictEight}$} & $J_{\text{2-Spot}}$ & $J_{\text{3-Spot}}$ \\
+\midrule
+1.\ EHT 2017 (6 sites) & 48 / 31 & 8.3 & $43.3^\circ$ & 25,148.1 & 7,234.0 & \textbf{0.4} & 3,260.2 & 219.9 \\
+2.\ EHT 2018 (+GLT) & 98 / 78 & 8.3 & $32.6^\circ$ & 42,552.4 & 37,879.6 & \textbf{187.8} & 13,511.3 & 3,055.7 \\
+3.\ EHT 2018 + LAP & 145 / 124 & 8.3 & $32.6^\circ$ & 57,449.2 & 56,386.7 & \textbf{2,427.8} & 15,519.5 & 4,500.1 \\
+4.\ EHT 2018 + ngEHT quartet & 410 / 389 & 8.3 & $13.9^\circ$ & 98,673.8 & 93,767.0 & \textbf{14,717.1} & 36,221.8 & 6,749.3 \\
+5.\ EHT 2018 + BHEX High-MEO ($26.6\text{k}, 90^\circ$) & 109 / 89 & 12.6 & $32.6^\circ$ & 43,237.8 & 39,278.9 & \textbf{694.5} & 14,434.0 & 6,207.9 \\
+6.\ EHT 2018 + BHEX Low-MEO ($13.5\text{k}, 60^\circ$) & 161 / 140 & 12.7 & $23.2^\circ$ & 48,836.3 & 46,804.0 & \textbf{2,949.5} & 18,475.4 & 6,879.5 \\
+7.\ EHT 2018 + BHEX Low-MEO ($12.5\text{k}, 75^\circ$) & 162 / 142 & 12.4 & $16.6^\circ$ & 47,441.6 & 45,864.2 & \textbf{3,342.2} & 17,921.5 & 6,878.9 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize\emph{Architectures:} Row~4 adds LAP+HAY+OVRO+LLA; BHEX orbits use $(a,i,e) = (26{,}562\,\mathrm{km}, 90^\circ, 0)$, $(13{,}500\,\mathrm{km}, 60^\circ, 0.2)$, and $(12{,}500\,\mathrm{km}, 75^\circ, 0)$.}
+\end{table}
+
+Three patterns stand out in Table~\ref{tab:array}. On EHT 2017, a $43.3^\circ$ second-lobe gap holds $J_{\KstardictEight}$ to $0.4$; adding GLT in 2018 narrows that gap to $32.6^\circ$ and raises the score $470\times$ to $187.8$. Adding LAP alone (Row~3) leaves the maximum gap at $32.6^\circ$ while contributing 93 independent closures across secondary azimuthal gaps, lifting $J_{\KstardictEight}$ by $12.9\times$ to $2{,}427.8$ ($1.07\to 9.03$ per closure) and showing that overall second-lobe azimuthal density matters alongside $\Delta\alpha_{\max}$. Comparing the space-VLBI orbits at matched usable $u_{\max}\approx 12.4$--$12.7\,\mathrm{G}\lambda$ (after the $\mathrm{SNR}\ge 3$ cut), a High-MEO orbit spends little dwell time inside $[4.0,6.5]\,\mathrm{G}\lambda$ and leaves the $32.6^\circ$ gap intact ($J_{\KstardictEight}=694.5$, or $3.51$ per closure). A Low-MEO orbit ($12{,}500\,\mathrm{km}, 75^\circ$) cuts the gap to $16.6^\circ$ and increases the bow-tie score $4.81\times$ in total ($3{,}342.2$, or $3.13\times$ per closure at $10.99$; $17.8\times$ above EHT 2018), matching ngEHT on 3-Spot separation ($6{,}878.9$). High-MEO and Low-MEO thus play different roles: High-MEO samples the $n=1$ photon ring at $u\gtrsim 15$--$30\,\mathrm{G}\lambda$~\cite{Johnson2020,Johnson2024}, while Low-MEO populates the intermediate second-lobe azimuths that restrict bounded-dictionary bow-ties. Adding all four ngEHT ground stations (LAP+HAY+OVRO+LLA~\cite{Doeleman2023}) narrows the gap to $13.9^\circ$ and raises $J_{\KstardictEight}$ to $14{,}717.1$ ($78.4\times$ over EHT 2018) with Earth-diameter baselines ($u_{\max}=8.3\,\mathrm{G}\lambda$).
+
+\section{Discussion}\label{sec:discussion}
+
+Our conic bounds show what sparse VLBI closures can certify without regularizers and where ambiguity remains. Theorem~\ref{thm:1A} (Hankel--Choquet collapse) and Theorem~\ref{thm:2A}(2) (the centrosymmetric Brunn--Minkowski sinc-product cone) yield sharp visibility floors, all-radius rational Farkas witnesses against $\Krad$, and deterministic global closure-phase lower bounds that exclude all centrosymmetric shadowless cores for M87* across 2017 and 2018 EHT observations. By contrast, Proposition~\ref{prop:1B2}, Corollary~\ref{cor:1B3}, and Theorem~\ref{thm:2A}(1) show that asymmetric bow-ties dip below a thin ring along one axis and remain consistent with sparse 2017/2018 coverage until denser second-lobe sampling from ngEHT or Low-MEO space-VLBI constrains bounded dictionaries.
+
+Four open problems remain:
+
+\begin{openquestion}[Exact global lower bounds for asymmetric bounded dictionaries in closure space]\label{oq:global-asym}
+Section~\ref{subsec:global-lb} computes exact global closure lower bounds across the entire infinite-dimensional centrosymmetric class. Can Lasserre/sum-of-squares hierarchies or branch-and-bound schemes certify global closure-space lower bounds for bounded-support asymmetric dictionaries $\Kstardict$ and $\KBMpoly$?
+\end{openquestion}
+
+\begin{openquestion}[Non-convex quasiconcave visibility geometry without convexification]\label{oq:qc-nonconvex}
+Theorem~\ref{thm:2A}(1) shows that taking the closed convex cone of asymmetric peak-anchored convex indicators collapses onto $\Kstar$, and a single thin triangle $T_\delta\in\Uqc(\bx_0)$ already drives $\RePart V/V(\bzero)\to -0.5866$ (with nonzero imaginary part $\ImPart\Psi(\xi^*)\approx -0.190$). What is the unconvexified purely real visibility slice $\{V\in V(\Uqc(\bx_0)) : \ImPart V(\bu)=0\}$ (since forming a real symmetric bow-tie requires two opposing triangles and breaks convexity), and is the closure-space image $\Pi_{\mathrm{cl}}(V(\Uqc(\bx_0)))$ strictly smaller than $\Pi_{\mathrm{cl}}(\Kstar)$?
+\end{openquestion}
+
+\begin{openquestion}[Dynamic time-resolved conic tests for Sgr~A*]\label{oq:dynamic-sgra}
+How can Theorems~\ref{thm:1A}, \ref{thm:1B}, \ref{thm:2A}, \ref{thm:2B}, and~\ref{thm:3A} be adapted to time-varying star-shaped movies $I(\bx,t)\in\Ustar(\bx_0(t))$ so regularizer-free conic tests cover full Sgr~A* tracks beyond 100-minute static windows?
+\end{openquestion}
+
+\begin{openquestion}[Polarimetric and multi-frequency conic coupling]\label{oq:polarimetric}
+How much do coupled Hankel--Choquet and centrosymmetric Brunn--Minkowski cones across Stokes $(I,Q,U,V)$ and simultaneous 230/345\,GHz bands tighten non-parametric bounds on synchrotron optical depth and central brightness floors?
+\end{openquestion}
+
+\medskip
+\noindent\textbf{Data availability and reproducibility.} All 52 observational datasets are public network-calibrated Stokes~$I$ EHT releases archived on CyVerse: M87* 2017 (\texttt{2019-D01-01}, \href{https://doi.org/10.25739/g85n-f134}{doi:10.25739/g85n-f134}), M87* 2018 (\texttt{2024-D01-01}, \href{https://doi.org/10.25739/epm5-r371}{doi:10.25739/epm5-r371}), Sgr~A* 2017 (\texttt{2022-D02-01}, \href{https://doi.org/10.25739/m140-ct59}{doi:10.25739/m140-ct59}), 3C~279 2017 (\texttt{2020-D01-01}, \href{https://doi.org/10.25739/vty0-ve39}{doi:10.25739/vty0-ve39}), and Centaurus~A 2017 (\texttt{2021-D03-01}, \href{https://doi.org/10.25739/kejs-2n22}{doi:10.25739/kejs-2n22}). The complete self-contained companion replay archive (containing all rational witnesses, 80-digit outward-rounded interval verifiers, global centrosymmetric lower-bound routines, closure-fit routines, array simulations, and cryptographic checksum manifests \texttt{README.md} and \texttt{SHA256SUMS}) accompanies the deposited preprint package.
+
+\appendix
+\section{Interval-Arithmetic Certification and Polygon Fourier Benchmarks}\label{app:interval-polygons}
+
+\subsection{Proved outward-rounded interval enclosures for all-radius Farkas witnesses}\label{app:interval}
+
+To certify strict positivity of each sparse rational dual witness $(y_0,\by)\in\mathbb{Q}_{\ge 0}\times\mathbb{Q}^M$ (denominator $10^7$) over all real radii $R\in[0,\infty)$, we partition $[0,\infty)$ into three regimes:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Small-radius regime $R\in[0,0.30\,\mu\text{as}]$:} Using $|h(x)-1|\le x^2/8$ for all $x\ge 0$, the dual pairing is bounded linearly from below by $y_0 + \sum_k y_k - \frac{1}{8}\sum_k |y_k|(2\pi u_k R_{\mathrm{small}})^2$.
+\item \emph{Compact regime $R\in[0.30,3000]\,\mu\text{as}$:} We cover $[0.30,3000]\,\mu\text{as}$ by 1,200 contiguous outward-rounded intervals $[a,b]$. Each cell is evaluated at its outward-rounded exact midpoint interval $([a,a]+[b,b])/2$ with outward-rounded half-width $([b,b]-[a,a])/2$, combined with the elementary analytic Lipschitz bound $|h'(x)|\le\min(1/2, 2/x_{\min})$ at the cell left endpoint $x_{\min}=2\pi u_k a$ (which is strictly more conservative than the LP derivative bound $|h'(x)|\le\min(0.36, 2/x)$, where $\sup_{x>0}|h'(x)|=0.359925732567 < 0.36 < 1/2$). For $x\le 25$, $h(x)$ is enclosed by the exact alternating Taylor series $\sum_{k=0}^{K-1}(-1)^k(x/2)^{2k}/(k!(k+1)!)$ in outward-rounded 80-digit interval arithmetic with adaptive truncation $K = \min(75, \max(22, \lfloor 2.6 x\rfloor + 16)) \ge 22$ (exceeding the monotonicity threshold $(K+1)(K+2)\ge(x/2)^2$ for all $x\le 25$, which holds once $K\ge 12$) and proved Leibniz remainder $|R_K(x)|\le (x/2)^{2K}/(K!(K+1)!)$. For $x>25$, $h(x)$ is enclosed via the exact Hankel asymptotic expansion
+\[
+J_1(x) = \sqrt{\frac{2}{\pi x}}\Big[\cos\Big(x-\frac{3\pi}{4}\Big)P_1(x) - \sin\Big(x-\frac{3\pi}{4}\Big)Q_1(x)\Big],
+\]
+with $P_1(x) = 1 + \frac{15}{128 x^2} + R_{P,2}(x)$ and $Q_1(x) = \frac{3}{8x} - \frac{105}{1024 x^3} + R_{Q,2}(x)$, using the proved real-argument remainder bounds of Watson~\cite[\S 7.32]{Watson1944}, $|R_{P,2}(x)|\le \frac{4725}{32768 x^4}$ and $|R_{Q,2}(x)|\le \frac{72765}{262144 x^5}$.
+\item \emph{Large-radius tail $R\in[3000,\infty)\,\mu\text{as}$:} Using $|h(x)|\le 2/x$ anchored by $y_0 > 0$, positivity holds whenever $y_0 - \sum_k |y_k|/(\pi u_k R_{\mathrm{tail}}) > 0$.
+\end{enumerate}
+Reading exact decimal inputs directly into outward-rounded 80-digit intervals (without binary64 rounding) checks strict positivity for all 6 flagship witnesses, all 4 low-band witnesses, and all 4 high-band transfers, while exact $\mathbb{Q}$-arithmetic confirms every gain-box and nominal gap across all 14 cases.
+
+\subsection{Exact polygon Fourier kernel verification and regular \texorpdfstring{$N$}{N}-gon benchmarks}\label{app:polygons}
+
+For any compact convex polygon $K\subset\mathbb{R}^2$, Green's theorem reduces the two-dimensional Fourier transform $\widehat{\bone}_K(\bu)$ to a closed-form sum over polygon edges, verified independently against $32\times 32$ Duffy--Gauss--Legendre triangulation quadrature to relative error $5.88\times 10^{-16}$. Table~\ref{tab:ngons} lists exact 9-digit regular $N$-gon multi-azimuth visibility minima, illustrating Theorem~\ref{thm:2A}'s transition from the square's rectangle extreme ($\sinc_{\min} = -0.217233628$) to the disk limit ($h_{\min} = -0.132279487$) while maintaining the universal azimuthal average above $h_{\min}$ at every $N$.
+
+\begin{table}[htb!]
+\centering
+\caption{Exact 9-digit regular $N$-gon normalized visibility minima along vertex and mid-sector azimuths versus the exact azimuthal-average minimum.}
+\label{tab:ngons}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Regular $N$-gon & Vertex azimuth ($\alpha=0^\circ$) & Mid-sector azimuth & Azimuth-averaged minimum \\
+\midrule
+Square ($N=4$) & $+0.000000000$ & $-0.217233628$ ($45^\circ$) & $-0.112965367$ \\
+Hexagon ($N=6$) & $-0.147266663$ & $-0.111957087$ ($30^\circ$) & $-0.128971776$ \\
+Octagon ($N=8$) & $-0.129843804$ & $-0.132758013$ ($22.5^\circ$) & $-0.131288419$ \\
+36-gon ($N=36$) & $-0.132277231$ & $-0.132277231$ ($5^\circ$) & $-0.132277231$ \\
+Disk limit ($N\to\infty$) & $-0.132279487$ & $-0.132279487$ & $-0.132279487$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Broderick2020}
+A.~E. Broderick, R.~Gold, M.~Karami, et~al.,
+\emph{THEMIS: A parameter estimation framework for the Event Horizon Telescope},
+Astrophys.\ J.\ \textbf{897} (2020), 139.
+
+\bibitem{Doeleman2023}
+S.~S. Doeleman, J.~Barrett, L.~Blackburn, et~al.,
+\emph{Reference array and design consideration for the next-generation Event Horizon Telescope},
+Galaxies \textbf{11} (2023), 107.
+
+\bibitem{EHT2019}
+Event Horizon Telescope Collaboration,
+\emph{First M87 Event Horizon Telescope results. I--VI},
+Astrophys.\ J.\ Lett.\ \textbf{875} (2019), L1--L6 (especially Paper~VI, \S 3).
+
+\bibitem{EHT2022}
+Event Horizon Telescope Collaboration,
+\emph{First Sagittarius A* Event Horizon Telescope results. I--VI},
+Astrophys.\ J.\ Lett.\ \textbf{930} (2022), L12--L17.
+
+\bibitem{EHT2024}
+Event Horizon Telescope Collaboration,
+\emph{The persistent shadow of the supermassive black hole of M 87. I. Observations, calibration, imaging, and analysis},
+Astron.\ Astrophys.\ \textbf{681} (2024), A79.
+
+\bibitem{Janssen2021}
+M.~Janssen, H.~Falcke, M.~Kadler, et~al.,
+\emph{Event Horizon Telescope observations of the jet launching and collimation in Centaurus A},
+Nat.\ Astron.\ \textbf{5} (2021), 1017--1028.
+
+\bibitem{Johnson2018}
+M.~D. Johnson, R.~Narayan, D.~Psaltis, et~al.,
+\emph{The scattering and intrinsic structure of Sagittarius A* at radio wavelengths},
+Astrophys.\ J.\ \textbf{865} (2018), 104.
+
+\bibitem{Johnson2020}
+M.~D. Johnson, A.~Lupsasca, A.~Strominger, et~al.,
+\emph{Universal interferometric signatures of a black hole's photon ring},
+Sci.\ Adv.\ \textbf{6} (2020), eaaz1310.
+
+\bibitem{Johnson2024}
+M.~D. Johnson, K.~Akiyama, R.~Baturin, et~al.,
+\emph{The Black Hole Explorer: motivation and vision},
+in \emph{Space Telescopes and Instrumentation 2024: Optical, Infrared, and Millimeter Wave}, Proc.\ SPIE (2024), 90 (doi:10.1117/12.3019835).
+
+\bibitem{Khintchine1938}
+A.~Y. Khintchine,
+\emph{On unimodal distributions},
+Izv.\ Nauchno-Issled.\ Inst.\ Mat.\ Mekh.\ Tomsk.\ Gos.\ Univ.\ \textbf{2} (1938), 1--7.
+
+\bibitem{Kim2020}
+J.-Y. Kim, T.~P. Krichbaum, A.~E. Broderick, et~al.,
+\emph{Event Horizon Telescope imaging of the archetypal blazar 3C 279 at an extreme 20 microarcsecond resolution},
+Astron.\ Astrophys.\ \textbf{640} (2020), A69.
+
+\bibitem{Lai2026}
+S.~Lai, N.~Thyagarajan, O.~I. Wong, and F.~I. Diakogiannis,
+\emph{Independent interferometric observable confirms black hole shadow in M87*},
+Nature \textbf{659} (2026), 317--323.
+
+\bibitem{LockhartGralla2022}
+W.~Lockhart and S.~E. Gralla,
+\emph{How narrow is the M87* ring? I. The choice of closure likelihood function},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{509} (2022), 3643--3659.
+
+\bibitem{OlshenSavage1970}
+R.~A. Olshen and L.~J. Savage,
+\emph{A generalized unimodality},
+J.\ Appl.\ Probab.\ \textbf{7} (1970), no.~1, 21--34.
+
+\bibitem{Thyagarajan2022}
+N.~Thyagarajan, R.~Nityananda, and J.~Samuel,
+\emph{Invariants in copolar interferometry: An Abelian gauge theory},
+Phys.\ Rev.\ D \textbf{105} (2022), 043019.
+
+\bibitem{VanParys2016}
+B.~P.~G. Van~Parys, P.~J. Goulart, and D.~Kuhn,
+\emph{Generalized Gauss inequalities via semidefinite programming},
+Math.\ Program.\ \textbf{156} (2016), 271--302.
+
+\bibitem{Watson1944}
+G.~N. Watson,
+\emph{A Treatise on the Theory of Bessel Functions}, 2nd ed., \S 7.32,
+Cambridge University Press, Cambridge, 1944.
+
+\end{thebibliography}
+
+\end{document}
